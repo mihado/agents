@@ -37,6 +37,10 @@
       "type": "remote",
       "url": "https://langfuse.com/api/mcp"
     },
+    "linear": {
+      "type": "remote",
+      "url": "https://mcp.linear.app/mcp"
+    },
     "shadcn": {
       "type": "stdio",
       "command": "npx",
