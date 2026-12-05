@@ -6,7 +6,7 @@ This repository is the source of truth for a user-global agent workflow: shared 
 
 This document is a human-readable architecture map. Workflow skills and their references remain authoritative for executable behavior and exact artifact schemas.
 
-OpenCode is the reference harness because it exposes explicit agent roles, model pins, permissions, commands, and subagent dispatch. It is the complete implementation. Kiro currently supports reviewer bindings (`reviewer`, `reviewer-adversarial`) but they are not production ready. Claude and Codex receive shared instructions and skills but do not yet have equivalent workflow agents or commands.
+OpenCode is the reference harness because it exposes explicit agent roles, model pins, permissions, commands, and subagent dispatch. It is the complete implementation. Claude and Codex receive shared instructions and skills but do not yet have equivalent workflow agents or commands.
 
 ## Workflow at a Glance
 

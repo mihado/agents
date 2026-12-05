@@ -1,6 +1,6 @@
 # Agent Tooling
 
-This repository manages agent skill content and configures agent runtimes (Claude, Codex, OpenCode, Kiro, `.agents`) in this workspace.
+This repository manages agent skill content and configures agent runtimes (Claude, Codex, OpenCode, `.agents`) in this workspace.
 
 ## Language
 
@@ -34,7 +34,7 @@ _Avoid_: Audit (use for full-tree scanning only), review (use for diff-based sca
 ### Provider Concepts
 
 **Agent Environment**:
-A runtime or CLI tool that can load skill content from this repo, such as Claude, Codex, OpenCode, Kiro, or bare `.agents`.
+A runtime or CLI tool that can load skill content from this repo, such as Claude, Codex, OpenCode, or bare `.agents`.
 _Avoid_: Provider (when it means agent environment instead of LLM API provider)
 
 **Link**:
