@@ -138,6 +138,8 @@ Reject operates on individual skills: if you approve three out of four staged sk
 
 Environment variable names may be documented in `config/providers/mcp.json`; values stay in the machine environment and are never stored here.
 
+On headless Linux (no `DISPLAY` or `WAYLAND_DISPLAY`), remote `mcp add` is skipped automatically: browser OAuth can never complete there, so `apm` prints the manual auth steps (`codex mcp login <name>`, Claude Code `/mcp`) instead of hanging. Set `APM_SKIP_MCP=1` to skip MCP setup entirely. Any `mcp add` still running after 120s is killed instead of hanging forever.
+
 ### Chrome DevTools: headed vs headless
 
 `chrome-devtools` drives a real Chrome session. The installer renders it headed on macOS and appends `--headless` on every other platform (Linux VMs, SSH sessions), where there is no display for Chrome to attach to. The platform check lives in `src/providers/opencode/config.ts`; a Linux desktop with a real display that wants a visible browser would need to gate it there.

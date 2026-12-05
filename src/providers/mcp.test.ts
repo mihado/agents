@@ -3,8 +3,25 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { spawnSync } from "node:child_process";
+import type { SpawnSyncReturns } from "node:child_process";
 import { installMcp, checkMcp } from "./mcp.js";
+import { installCodexRemoteMcp } from "./codex.js";
+import { installClaudeRemoteMcp } from "./claude.js";
+import { MCP_ADD_TIMEOUT_MS, isHeadlessLinux, mcpAddTimedOut } from "./shared/mcp-add.js";
 import { platformMcpArgs } from "./shared/mcp-args.js";
+
+function timeoutResult(): SpawnSyncReturns<string> {
+  return {
+    pid: 0, output: [], stdout: "", stderr: "",
+    status: null, signal: "SIGTERM",
+    error: Object.assign(new Error("spawnSync timed out"), { code: "ETIMEDOUT" }),
+  };
+}
+
+vi.mock("node:child_process", () => ({
+  spawnSync: vi.fn(),
+}));
 
 const root = path.resolve(fileURLToPath(import.meta.url), "../../..");
 
@@ -60,6 +77,177 @@ describe("platformMcpArgs", () => {
 
   it("returns no args for remote servers", () => {
     expect(platformMcpArgs({ type: "remote", url: "https://example.com/mcp" }, "linux")).toEqual([]);
+  });
+});
+
+describe("isHeadlessLinux", () => {
+  const realPlatform = process.platform;
+
+  function stubPlatform(value: string): void {
+    Object.defineProperty(process, "platform", { value, configurable: true });
+  }
+
+  function withDisplayEnv(display: string | undefined, wayland: string | undefined, fn: () => void): void {
+    const savedDisplay = process.env.DISPLAY;
+    const savedWayland = process.env.WAYLAND_DISPLAY;
+    const savedPlatform = process.platform;
+    if (display === undefined) delete process.env.DISPLAY;
+    else process.env.DISPLAY = display;
+    if (wayland === undefined) delete process.env.WAYLAND_DISPLAY;
+    else process.env.WAYLAND_DISPLAY = wayland;
+    try {
+      fn();
+    } finally {
+      if (savedDisplay === undefined) delete process.env.DISPLAY;
+      else process.env.DISPLAY = savedDisplay;
+      if (savedWayland === undefined) delete process.env.WAYLAND_DISPLAY;
+      else process.env.WAYLAND_DISPLAY = savedWayland;
+      stubPlatform(savedPlatform);
+    }
+  }
+
+  it("is headless on Linux with no display server", () => {
+    withDisplayEnv(undefined, undefined, () => {
+      stubPlatform("linux");
+      expect(isHeadlessLinux()).toBe(true);
+    });
+  });
+
+  it("is not headless on Linux with X11", () => {
+    withDisplayEnv("localhost:10.0", undefined, () => {
+      stubPlatform("linux");
+      expect(isHeadlessLinux()).toBe(false);
+    });
+  });
+
+  it("is not headless on Linux with Wayland (incl. WSLg)", () => {
+    withDisplayEnv(undefined, "wayland-0", () => {
+      stubPlatform("linux");
+      expect(isHeadlessLinux()).toBe(false);
+    });
+  });
+
+  it("is never headless off Linux", () => {
+    withDisplayEnv(undefined, undefined, () => {
+      stubPlatform("darwin");
+      expect(isHeadlessLinux()).toBe(false);
+    });
+    expect(process.platform).toBe(realPlatform);
+  });
+
+  it("headless remote add skips instead of spawning", () => {
+    const logs: string[] = [];
+    vi.spyOn(console, "log").mockImplementation((msg: string) => {
+      logs.push(String(msg));
+    });
+    withDisplayEnv(undefined, undefined, () => {
+      stubPlatform("linux");
+      expect(installCodexRemoteMcp("/fake/codex", "linear", "https://mcp.linear.app/mcp")).toBe(false);
+      expect(installClaudeRemoteMcp("/fake/claude", "linear", "https://mcp.linear.app/mcp")).toBe(false);
+    });
+    expect(logs.join("\n")).toContain("headless");
+    expect(vi.mocked(spawnSync)).not.toHaveBeenCalled();
+  });
+
+  it("headed remote add still spawns with a timeout", () => {
+    withDisplayEnv(":0", undefined, () => {
+      stubPlatform("linux");
+      vi.mocked(spawnSync).mockReturnValue({ ...timeoutResult(), status: 0, signal: null, error: undefined });
+      expect(installCodexRemoteMcp("/fake/codex", "linear", "https://mcp.linear.app/mcp")).toBe(true);
+    });
+    expect(vi.mocked(spawnSync)).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.anything(),
+      expect.objectContaining({ timeout: MCP_ADD_TIMEOUT_MS }),
+    );
+  });
+});
+
+describe("mcpAddTimedOut", () => {
+  it("detects spawn timeouts", () => {
+    expect(mcpAddTimedOut(timeoutResult())).toBe(true);
+  });
+
+  it("ignores ordinary failures", () => {
+    const failed = {
+      pid: 0, output: [], stdout: "", stderr: "boom",
+      status: 1, signal: null, error: undefined,
+    };
+    expect(mcpAddTimedOut(failed)).toBe(false);
+  });
+
+  it("timeout is two minutes", () => {
+    expect(MCP_ADD_TIMEOUT_MS).toBe(120_000);
+  });
+});
+
+describe("mcp add timeout", () => {
+  function mockTimeout(): void {
+    vi.mocked(spawnSync).mockReturnValue(timeoutResult());
+  }
+
+  it("codex remote add fails loudly with manual auth steps", () => {
+    const errors: string[] = [];
+    vi.spyOn(console, "error").mockImplementation((msg: string) => {
+      errors.push(String(msg));
+    });
+    vi.spyOn(process, "exit").mockImplementation(() => {
+      throw new Error("process.exit:1");
+    });
+    mockTimeout();
+    expect(() => installCodexRemoteMcp("/fake/codex", "linear", "https://mcp.linear.app/mcp")).toThrow("process.exit:1");
+    expect(errors.join("\n")).toContain("timed out");
+    expect(errors.join("\n")).toContain("codex mcp login linear");
+  });
+
+  it("claude remote add fails loudly with manual auth steps", () => {
+    const errors: string[] = [];
+    vi.spyOn(console, "error").mockImplementation((msg: string) => {
+      errors.push(String(msg));
+    });
+    vi.spyOn(process, "exit").mockImplementation(() => {
+      throw new Error("process.exit:1");
+    });
+    mockTimeout();
+    expect(() => installClaudeRemoteMcp("/fake/claude", "linear", "https://mcp.linear.app/mcp")).toThrow("process.exit:1");
+    expect(errors.join("\n")).toContain("timed out");
+    expect(errors.join("\n")).toContain("/mcp");
+  });
+});
+
+describe("APM_SKIP_MCP=1", () => {
+  function withSkipMcp(fn: () => void): void {
+    const saved = process.env.APM_SKIP_MCP;
+    process.env.APM_SKIP_MCP = "1";
+    try {
+      fn();
+    } finally {
+      if (saved === undefined) delete process.env.APM_SKIP_MCP;
+      else process.env.APM_SKIP_MCP = saved;
+    }
+  }
+
+  it("installMcp skips instead of spawning", () => {
+    const logs: string[] = [];
+    vi.spyOn(console, "log").mockImplementation((msg: string) => {
+      logs.push(String(msg));
+    });
+    withSkipMcp(() => {
+      expect(() => installMcp(root)).not.toThrow();
+    });
+    expect(logs.join("\n")).toContain("APM_SKIP_MCP");
+    expect(vi.mocked(spawnSync)).not.toHaveBeenCalled();
+  });
+
+  it("checkMcp skips instead of failing", () => {
+    const logs: string[] = [];
+    vi.spyOn(console, "log").mockImplementation((msg: string) => {
+      logs.push(String(msg));
+    });
+    withSkipMcp(() => {
+      expect(() => checkMcp(root)).not.toThrow();
+    });
+    expect(logs.join("\n")).toContain("APM_SKIP_MCP");
   });
 });
 
