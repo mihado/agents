@@ -1,6 +1,6 @@
 # agents
 
-Engineering instructions and skill content for OpenCode, Claude Code, Codex, and Kiro. Portable practice only: no product context, no credentials, no machine-specific paths.
+Engineering instructions and skill content for OpenCode, Claude Code, and Codex. Portable practice only: no product context, no credentials, no machine-specific paths.
 
 ## Instruction Layers
 
@@ -71,18 +71,17 @@ The link script creates these symlinks:
 ~/.codex/skills/<name>  -> <repo>/.agents/skills/<name>
 ~/.claude/skills/<name> -> <repo>/.agents/skills/<name>
 ~/.agents/skills/<name> -> <repo>/.agents/skills/<name>
-~/.kiro/skills/<name>   -> <repo>/.agents/skills/<name>
 
 # agents
 ~/.claude/agents/<name>.md          -> <repo>/config/providers/claude/agents/<name>.md
 ~/.config/opencode/agents/<name>.md -> <repo>/config/providers/opencode/agents/<name>.md
 ```
 
-`~/.agents/skills/` is the universal skills path: OpenCode and Zed discover skills here. `~/.kiro/skills/` is Kiro's global skills path. If `~/.kiro` doesn't exist yet (Kiro not installed on this machine), the link script creates it so skills are ready the moment Kiro is installed.
+`~/.agents/skills/` is the universal skills path: OpenCode and Zed discover skills here.
 
 Each entry is linked individually. Existing unrelated skills survive. A file, directory, or foreign symlink at the same path causes installation to stop rather than overwrite.
 
-`CODEX_HOME`, `CLAUDE_HOME`, `AGENTS_HOME`, and `KIRO_HOME` may be set to install into alternate locations.
+`CODEX_HOME`, `CLAUDE_HOME`, and `AGENTS_HOME` may be set to install into alternate locations.
 
 ## CLI Reference
 
