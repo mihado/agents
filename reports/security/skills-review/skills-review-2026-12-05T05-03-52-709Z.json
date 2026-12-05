@@ -1,0 +1,214 @@
+{
+  "kind": "skills-review",
+  "timestamp": "2026-12-05T05:03:52.709Z",
+  "command": "skills-review",
+  "skills": [
+    "design/hallmark",
+    "design/impeccable",
+    "design/kami",
+    "engineering/api-and-interface-design",
+    "engineering/browser-testing-with-devtools",
+    "engineering/ci-cd-and-automation",
+    "engineering/code-review-and-quality",
+    "engineering/code-simplification",
+    "engineering/codebase-design",
+    "engineering/context-engineering",
+    "engineering/dbos-golang",
+    "engineering/dbos-java",
+    "engineering/dbos-python",
+    "engineering/dbos-typescript",
+    "engineering/debugging-and-error-recovery",
+    "engineering/deprecation-and-migration",
+    "engineering/documentation-and-adrs",
+    "engineering/domain-modeling",
+    "engineering/doubt-driven-development",
+    "engineering/frontend-ui-engineering",
+    "engineering/git-workflow-and-versioning",
+    "engineering/idea-refine",
+    "engineering/improve-codebase-architecture",
+    "engineering/incremental-implementation",
+    "engineering/observability-and-instrumentation",
+    "engineering/performance-optimization",
+    "engineering/planning-and-task-breakdown",
+    "engineering/prototype",
+    "engineering/security-and-hardening",
+    "engineering/shipping-and-launch",
+    "engineering/source-driven-development",
+    "engineering/spec-driven-development",
+    "engineering/test-driven-development",
+    "engineering/typesafe-ai",
+    "engineering/using-agent-skills",
+    "engineering/wayfinder",
+    "engineering/weaviate",
+    "engineering/weaviate-cookbooks"
+  ],
+  "findings": [
+    {
+      "file": ".agents/skills/design/hallmark/scripts/capture.mjs",
+      "label": "child_process",
+      "snippet": "const globalRoot = async () => { try { const { execSync } = await import('node:child_process'); return dirname(execSync('npm root -g', { encoding: 'utf8', stdio",
+      "line": 43,
+      "fingerprint": "ce12e28dd78740d1"
+    },
+    {
+      "file": ".agents/skills/design/hallmark/scripts/capture.mjs",
+      "label": "shell exec() with string command",
+      "snippet": "const globalRoot = async () => { try { const { execSync } = await import('node:child_process'); return dirname(execSync('npm root -g', { encoding: 'utf8', stdio",
+      "line": 43,
+      "fingerprint": "525029cc17c6a394"
+    },
+    {
+      "file": ".agents/skills/design/hallmark/scripts/capture.test.mjs",
+      "label": "child_process",
+      "snippet": "import { spawn } from 'node:child_process';",
+      "line": 2,
+      "fingerprint": "05981577e27c789b"
+    },
+    {
+      "file": ".agents/skills/design/hallmark/scripts/fixtures/imagegen/imagegen.test.mjs",
+      "label": "child_process",
+      "snippet": "import { spawnSync } from 'node:child_process';",
+      "line": 8,
+      "fingerprint": "862b91c307aa6ecf"
+    },
+    {
+      "file": ".agents/skills/design/hallmark/scripts/install.mjs",
+      "label": "child_process",
+      "snippet": "const { execFileSync } = await import(\"node:child_process\");",
+      "line": 102,
+      "fingerprint": "06597b4a01c50d31"
+    },
+    {
+      "file": ".agents/skills/design/hallmark/scripts/lint-hook.mjs",
+      "label": "child_process",
+      "snippet": "import { execFileSync } from \"node:child_process\";",
+      "line": 3,
+      "fingerprint": "fbc6da54f1fd7300"
+    },
+    {
+      "file": ".agents/skills/design/hallmark/scripts/picture.mjs",
+      "label": "child_process",
+      "snippet": "try { const { execSync } = await import('node:child_process'); roots.push(dirname(execSync('npm root -g', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'",
+      "line": 22,
+      "fingerprint": "c87a7a42699f4218"
+    },
+    {
+      "file": ".agents/skills/design/hallmark/scripts/picture.mjs",
+      "label": "shell exec() with string command",
+      "snippet": "try { const { execSync } = await import('node:child_process'); roots.push(dirname(execSync('npm root -g', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'",
+      "line": 22,
+      "fingerprint": "e00e8e35717bf2a1"
+    },
+    {
+      "file": ".agents/skills/design/hallmark/scripts/picture.mjs",
+      "label": "child_process",
+      "snippet": "try { const { execFileSync } = await import('node:child_process'); execFileSync(process.execPath, [join(HERE, 'theme.mjs'), 'index'], { stdio: 'ignore' }); } ca",
+      "line": 69,
+      "fingerprint": "38eb2f3b72985c72"
+    },
+    {
+      "file": ".agents/skills/design/hallmark/scripts/reroll-exhaustion.test.mjs",
+      "label": "child_process",
+      "snippet": "import { spawnSync } from 'node:child_process';",
+      "line": 7,
+      "fingerprint": "3893e1ea80af24ce"
+    },
+    {
+      "file": ".agents/skills/design/hallmark/scripts/sloplint-render.mjs",
+      "label": "child_process",
+      "snippet": "const { execSync } = await import('node:child_process');",
+      "line": 117,
+      "fingerprint": "150a91326c98e9f6"
+    },
+    {
+      "file": ".agents/skills/design/hallmark/scripts/sloplint-render.mjs",
+      "label": "shell exec() with string command",
+      "snippet": "const g = execSync('npm root -g', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();",
+      "line": 118,
+      "fingerprint": "f117181ea44d5f6d"
+    },
+    {
+      "file": ".agents/skills/design/hallmark/scripts/sloplint-render.test.mjs",
+      "label": "eval()",
+      "snippet": "const styles = (page) => page.$eval('#target', (el) => ({",
+      "line": 30,
+      "fingerprint": "3f95320495c4e0e0"
+    },
+    {
+      "file": ".agents/skills/design/hallmark/scripts/sloplint-render.test.mjs",
+      "label": "eval()",
+      "snippet": "if (outcome === 'small clip') await page.$eval('#target', (el) => { el.style.width = '1px'; el.style.height = '1px'; });",
+      "line": 40,
+      "fingerprint": "a0318348b07ecaf1"
+    },
+    {
+      "file": ".agents/skills/design/hallmark/scripts/sloplint-render.test.mjs",
+      "label": "eval()",
+      "snippet": "const rect = await page.$eval('#target', (el) => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; });",
+      "line": 51,
+      "fingerprint": "6fa9e8354f617bc2"
+    },
+    {
+      "file": ".agents/skills/design/hallmark/scripts/theme.test.mjs",
+      "label": "child_process",
+      "snippet": "import { spawnSync } from 'node:child_process';",
+      "line": 2,
+      "fingerprint": "4c286b18d171ca0a"
+    }
+  ],
+  "scanners": [
+    "prose-scanner",
+    "semgrep"
+  ],
+  "changedFiles": [
+    ".agents/skills/design/hallmark/scripts/capture.mjs",
+    ".agents/skills/design/hallmark/scripts/capture.test.mjs",
+    ".agents/skills/design/hallmark/scripts/fixtures/imagegen/imagegen.test.mjs",
+    ".agents/skills/design/hallmark/scripts/imagegen.mjs",
+    ".agents/skills/design/hallmark/scripts/install-hook.mjs",
+    ".agents/skills/design/hallmark/scripts/install.mjs",
+    ".agents/skills/design/hallmark/scripts/lint-hook.mjs",
+    ".agents/skills/design/hallmark/scripts/picture.mjs",
+    ".agents/skills/design/hallmark/scripts/refcheck.mjs",
+    ".agents/skills/design/hallmark/scripts/reroll-exhaustion.test.mjs",
+    ".agents/skills/design/hallmark/scripts/sloplint-render.mjs",
+    ".agents/skills/design/hallmark/scripts/sloplint-render.test.mjs",
+    ".agents/skills/design/hallmark/scripts/sloplint.mjs",
+    ".agents/skills/design/hallmark/scripts/theme.mjs",
+    ".agents/skills/design/hallmark/scripts/theme.test.mjs",
+    ".agents/skills/design/impeccable/scripts/live-browser-ignores.js",
+    ".agents/skills/design/impeccable/scripts/live-browser-session.js",
+    ".agents/skills/design/impeccable/scripts/live-browser.js",
+    ".agents/skills/design/kami/scripts/build.py",
+    ".agents/skills/design/kami/scripts/checks.py",
+    ".agents/skills/design/kami/scripts/deliver.py",
+    ".agents/skills/design/kami/scripts/hans.py",
+    ".agents/skills/design/kami/scripts/hant.py",
+    ".agents/skills/design/kami/scripts/lint.py",
+    ".agents/skills/design/kami/scripts/mcp_server.py",
+    ".agents/skills/design/kami/scripts/render.py",
+    ".agents/skills/design/kami/scripts/shared.py",
+    ".agents/skills/design/kami/scripts/site_facts.py",
+    ".agents/skills/design/kami/scripts/verify.py",
+    ".agents/skills/design/kami/scripts/visual.py",
+    ".agents/skills/engineering/weaviate/scripts/ask.py",
+    ".agents/skills/engineering/weaviate/scripts/create_collection.py",
+    ".agents/skills/engineering/weaviate/scripts/example_data.py",
+    ".agents/skills/engineering/weaviate/scripts/explore_collection.py",
+    ".agents/skills/engineering/weaviate/scripts/fetch_filter.py",
+    ".agents/skills/engineering/weaviate/scripts/get_collection.py",
+    ".agents/skills/engineering/weaviate/scripts/hybrid_search.py",
+    ".agents/skills/engineering/weaviate/scripts/import.py",
+    ".agents/skills/engineering/weaviate/scripts/keyword_search.py",
+    ".agents/skills/engineering/weaviate/scripts/list_collections.py",
+    ".agents/skills/engineering/weaviate/scripts/query_search.py",
+    ".agents/skills/engineering/weaviate/scripts/semantic_search.py",
+    ".agents/skills/engineering/weaviate/scripts/weaviate_conn.py"
+  ],
+  "summary": {
+    "total": 16,
+    "bySkill": {
+      "design/hallmark": 16
+    }
+  }
+}

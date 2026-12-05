@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "rules": [],
+  "fingerprints": [
+    {
+      "hash": "13607f562237e71a",
+      "rule_id": "child_process",
+      "file": ".agents/skills/design/hallmark/scripts/install.mjs",
+      "reason": "Accepted 2026-12-05"
+    },
+    {
+      "hash": "237a159b69495fb0",
+      "rule_id": "eval()",
+      "file": ".agents/skills/design/hallmark/scripts/sloplint-render.test.mjs",
+      "reason": "Accepted 2026-12-05"
+    },
+    {
+      "hash": "4b78380e7881d904",
+      "rule_id": "child_process",
+      "file": ".agents/skills/design/hallmark/scripts/picture.mjs",
+      "reason": "Accepted 2026-12-05"
+    },
+    {
+      "hash": "501b86e58be33ce2",
+      "rule_id": "instruction override",
+      "file": ".agents/skills/engineering/improve/SKILL.md",
+      "reason": "Accepted 2026-12-05"
+    },
+    {
+      "hash": "53afda6303b8fa3d",
+      "rule_id": "child_process",
+      "file": ".agents/skills/design/hallmark/scripts/lint-hook.mjs",
+      "reason": "Accepted 2026-12-05"
+    },
+    {
+      "hash": "5b54ae841d1fe52a",
+      "rule_id": "shell exec() with string command",
+      "file": ".agents/skills/design/hallmark/scripts/picture.mjs",
+      "reason": "Accepted 2026-12-05"
+    },
+    {
+      "hash": "62252981ab4858dd",
+      "rule_id": "eval()",
+      "file": ".agents/skills/design/hallmark/scripts/sloplint-render.test.mjs",
+      "reason": "Accepted 2026-12-05"
+    },
+    {
+      "hash": "6600980e4aa99f75",
+      "rule_id": "child_process",
+      "file": ".agents/skills/design/hallmark/scripts/picture.mjs",
+      "reason": "Accepted 2026-12-05"
+    },
+    {
+      "hash": "67e3f9df240fc556",
+      "rule_id": "child_process",
+      "file": ".agents/skills/design/hallmark/scripts/capture.mjs",
+      "reason": "Accepted 2026-12-05"
+    },
+    {
+      "hash": "6ef1e5686c4f35d2",
+      "rule_id": "subprocess",
+      "file": ".agents/skills/design/kami/scripts/verify.py",
+      "reason": "Accepted 2026-12-05"
+    },
+    {
+      "hash": "71bda0febafffe65",
+      "rule_id": "subprocess",
+      "file": ".agents/skills/design/kami/scripts/render.py",
+      "reason": "Accepted 2026-12-05"
+    },
+    {
+      "hash": "787d0765c9495afc",
+      "rule_id": "shell exec() with string command",
+      "file": ".agents/skills/design/hallmark/scripts/sloplint-render.mjs",
+      "reason": "Accepted 2026-12-05"
+    },
+    {
+      "hash": "91544f16ea167333",
+      "rule_id": "remote-script execution",
+      "file": ".agents/skills/engineering/weaviate-cookbooks/references/pdf_multimodal_rag.md",
+      "reason": "Accepted 2026-12-05"
+    },
+    {
+      "hash": "929b93e593fcfbff",
+      "rule_id": "child_process",
+      "file": ".agents/skills/design/hallmark/scripts/reroll-exhaustion.test.mjs",
+      "reason": "Accepted 2026-12-05"
+    },
+    {
+      "hash": "97342a8a9d3e75fb",
+      "rule_id": "subprocess",
+      "file": ".agents/skills/design/kami/scripts/math_render.py",
+      "reason": "Accepted 2026-12-05"
+    },
+    {
+      "hash": "a436d0b3f62bd2cb",
+      "rule_id": "child_process",
+      "file": ".agents/skills/design/hallmark/scripts/capture.test.mjs",
+      "reason": "Accepted 2026-12-05"
+    },
+    {
+      "hash": "bfc454bb271db85f",
+      "rule_id": "child_process",
+      "file": ".agents/skills/design/hallmark/scripts/theme.test.mjs",
+      "reason": "Accepted 2026-12-05"
+    },
+    {
+      "hash": "c352e6999df99e28",
+      "rule_id": "eval()",
+      "file": ".agents/skills/design/hallmark/scripts/sloplint-render.test.mjs",
+      "reason": "Accepted 2026-12-05"
+    },
+    {
+      "hash": "c3fabb23e473ae0e",
+      "rule_id": "child_process",
+      "file": ".agents/skills/design/hallmark/scripts/sloplint-render.mjs",
+      "reason": "Accepted 2026-12-05"
+    },
+    {
+      "hash": "d765d77aaff39117",
+      "rule_id": "remote-script execution",
+      "file": ".agents/skills/engineering/weaviate-cookbooks/references/pdf_multimodal_rag.md",
+      "reason": "Accepted 2026-12-05"
+    },
+    {
+      "hash": "db7fc21950d6a0d2",
+      "rule_id": "subprocess",
+      "file": ".agents/skills/design/kami/scripts/optional_deps.py",
+      "reason": "Accepted 2026-12-05"
+    },
+    {
+      "hash": "e8c46ef4c6239e66",
+      "rule_id": "dynamic env var access",
+      "file": ".agents/skills/design/kami/scripts/shared.py",
+      "reason": "Accepted 2026-12-05"
+    },
+    {
+      "hash": "eac72fa2609938c4",
+      "rule_id": "child_process",
+      "file": ".agents/skills/design/hallmark/scripts/fixtures/imagegen/imagegen.test.mjs",
+      "reason": "Accepted 2026-12-05"
+    },
+    {
+      "hash": "fcbe01f9df3c70db",
+      "rule_id": "shell exec() with string command",
+      "file": ".agents/skills/design/hallmark/scripts/capture.mjs",
+      "reason": "Accepted 2026-12-05"
+    }
+  ]
+}

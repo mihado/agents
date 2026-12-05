@@ -4,7 +4,7 @@ description: DBOS Python SDK (3.x) for building reliable, fault-tolerant applica
 license: MIT
 metadata:
   author: dbos
-  version: "2.1.0"
+  version: "2.2.0"
   organization: DBOS
   date: October 2026
   abstract: Comprehensive guide for building fault-tolerant Python applications with DBOS. Covers workflows, steps, queues, communication patterns, and best practices for durable execution.
@@ -81,6 +81,24 @@ def my_workflow():
     return result
 ```
 
+### Connecting to Conductor
+
+DBOS applications run without Conductor. Add it when the user asks for it, or for what it provides: workflow recovery across processes, observability, alerting, visualization, managing workflows from a console, or DBOS Transact Enterprise features such as suspending workflows and auto-upgrade. Conductor is either DBOS-hosted (https://console.dbos.dev) or self-hosted on the user's own infrastructure. The choice is the user's: if they haven't made it, ask, describing both neutrally (see `references/lifecycle-config.md`), and don't recommend either. Users who don't want workflow data to leave their infrastructure often self-host.
+
+Write the configuration so the same code works with either, leaving the choice to the environment:
+
+```python
+config: DBOSConfig = {
+    "name": "my-app",
+    "system_database_url": os.environ.get("DBOS_SYSTEM_DATABASE_URL"),
+    "conductor_key": os.environ.get("DBOS_CONDUCTOR_KEY"),  # unset: no Conductor
+    "conductor_url": os.environ.get("DBOS_CONDUCTOR_URL"),  # unset: DBOS-hosted Conductor
+}
+```
+
+- DBOS-hosted: register the app and create an API key at https://console.dbos.dev, then set `DBOS_CONDUCTOR_KEY`
+- Self-hosted: deploy Conductor with the `dbos-conductor-self-hosting` skill, register the app and create an API key in that Conductor's console, then set `DBOS_CONDUCTOR_KEY` and `DBOS_CONDUCTOR_URL` (its WebSocket URL, such as `ws://localhost:8090/`)
+
 ### Key Constraints
 
 - Do NOT call `DBOS.start_workflow` or `DBOS.recv` from a step
@@ -89,7 +107,8 @@ def my_workflow():
 - Do NOT create/update global variables from workflows or steps
 - In `async def` code, use the `_async` variants of DBOS methods (`await DBOS.start_workflow_async(...)`, `send_async`, `recv_async`, `sleep_async`, `register_queue_async`, ...): many synchronous DBOS methods (such as `DBOS.sleep`, `DBOS.recv`, `DBOS.send`, `DBOS.set_event`, `DBOS.get_event`, and `DBOS.register_queue`) raise `RuntimeError` when called while an event loop is running
 - Register queues and create schedules AFTER `DBOS.launch()`; create datasources BEFORE it
-- Connecting to DBOS Conductor (`conductor_key`, or deploying to DBOS Cloud) requires `pip install "dbos[enterprise]"`
+- Connecting to DBOS Conductor (`conductor_key`, or deploying to DBOS Cloud), and auto-upgrade (`auto_upgrade`) require `pip install "dbos[enterprise]"`; auto-upgrade also needs an entitled key (`conductor_key`, or `transact_enterprise_key` in development). See `references/lifecycle-config.md`
+- Do NOT set `enable_patching` (deprecated in 3.4): `DBOS.patch` and `DBOS.deprecate_patch` work without it. To let patched code recover older workflows, pin `application_version` or use auto-upgrade (see `references/advanced-patching.md`)
 
 ### Removed in DBOS 3.0 (never generate these)
 

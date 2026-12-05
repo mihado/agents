@@ -2,7 +2,7 @@
 title: Configure and Launch DBOS Properly
 impact: CRITICAL
 impactDescription: Application won't function without proper setup
-tags: configuration, launch, setup, initialization, migrate, conductor
+tags: configuration, launch, setup, initialization, migrate, conductor, enterprise, auto-upgrade
 ---
 
 ## Configure and Launch DBOS Properly
@@ -66,9 +66,13 @@ All fields except `name` are optional. `DBOS.launch()` throws `DBOSInitializatio
 | Field | Description | Default |
 |-------|-------------|---------|
 | **name** | Application name and ownership key | (required) |
-| **applicationVersion** | Version tag for versioning strategy. Set to `"0.1.0"` in new applications | Auto-computed hash (`PATCHING_ENABLED` if patching is enabled) |
+| **applicationVersion** | Version tag for versioning strategy. Set to `"0.1.0"` in new applications | Auto-computed hash |
 | **executorID** | Unique process ID for distributed environments | Auto-set by Conductor/Cloud |
-| **enablePatching** | Enable `DBOS.patch()`/`DBOS.deprecatePatch()` | — |
+| **enablePatching** | Deprecated (5.4): `DBOS.patch()` no longer needs it; it only pins `applicationVersion` to `PATCHING_ENABLED` and logs a warning. Set `applicationVersion` instead | — |
+| **transactEnterpriseKey** | Key entitling the app to DBOS Transact Enterprise features without Conductor. Development only; in production, pass `conductorKey` to `DBOS.launch` (it stands in for this key) | `undefined` |
+| **autoUpgrade** | Auto-upgrade every workflow except those registered with `autoUpgrade: false` (see `advanced-patching.md`). Requires DBOS Transact Enterprise | `false` |
+| **autoUpgradeIntervalMs** | Milliseconds between auto-upgrade passes | `30000` |
+| **autoUpgradeGraceMs** | Milliseconds the latest version must have been the latest before `PENDING` workflows on older versions are moved (`ENQUEUED`/`DELAYED` move without waiting) | `0` |
 | **systemDatabaseUrl** | Postgres connection string for system DB | `postgresql://postgres:dbos@localhost:5432/[name]_dbos_sys` |
 | **systemDatabasePoolSize** | System DB connection pool size | `10` |
 | **systemDatabasePollingConcurrency** | Max concurrent database-backed polling reads from wait operations (`getResult`, `waitFirst`, `recv`, `getEvent`, ...), so high-fan-out polling can't starve enqueue/dequeue, status writes, recovery, and cancellation. Non-positive disables the limit | Half the pool size (min 1) |
@@ -94,20 +98,36 @@ All fields except `name` are optional. `DBOS.launch()` throws `DBOSInitializatio
 
 ## Connecting to Conductor
 
-Pass Conductor settings to `DBOS.launch` (not `DBOS.setConfig`). Connecting to Conductor requires the `@dbos-inc/dbos-enterprise` package at the same minor version as `@dbos-inc/dbos-sdk` (upgrade the two together); without it, `DBOS.launch` throws `DBOSInitializationError` when `conductorKey` is set or the app runs in DBOS Cloud:
+Conductor runs in one of two places. Which one is the user's choice: if they haven't said, ask, presenting both as below, and don't recommend either.
+
+| | DBOS-hosted | Self-hosted |
+|---|---|---|
+| Who runs it | DBOS, at https://console.dbos.dev | The user, on their own infrastructure (see the `dbos-conductor-self-hosting` skill) |
+| Setup | Register the app and create an API key in the DBOS Console | Deploy Conductor, then register the app and create an API key in its console |
+| Configuration | `conductorKey` | `conductorKey` and `conductorURL` |
+| Workflow data | Workflow metadata goes to DBOS. Workflow data such as inputs and outputs is also sent, for display in the console, unless metadata-only mode is on (`conductorMetadataOnlyMode`; DBOS Teams plan or above). Conductor never stores application data or connects to the app's database | Stays on the user's infrastructure. Conductor contacts DBOS only to validate its license at startup, and not at all with an offline license key (for air-gapped environments; the user requests one from contact@dbos.dev) |
+| License | Covered by the user's DBOS plan | A self-serve trial key to evaluate; for production, a license key the user requests from contact@dbos.dev |
+
+Pass Conductor settings to `DBOS.launch` (not `DBOS.setConfig`). Either way, connecting requires the `@dbos-inc/dbos-enterprise` package at the same minor version as `@dbos-inc/dbos-sdk` (upgrade the two together); without it, `DBOS.launch` throws `DBOSInitializationError` when `conductorKey` is set or the app runs in DBOS Cloud:
 
 ```shell
 npm install @dbos-inc/dbos-enterprise
 ```
 
+Read both settings from the environment so the same code serves either choice. With `DBOS_CONDUCTOR_URL` unset (or empty), the app connects to DBOS-hosted Conductor; with `DBOS_CONDUCTOR_KEY` unset (or empty), it doesn't connect at all:
+
 ```typescript
 await DBOS.launch({
-  conductorKey: process.env.DBOS_CONDUCTOR_KEY, // API key from the DBOS Console
-  // conductorURL: only when self-hosting Conductor
+  conductorKey: process.env.DBOS_CONDUCTOR_KEY,
+  conductorURL: process.env.DBOS_CONDUCTOR_URL,
   // conductorExecutorMetadata: { region: "us-east-1" },
   // conductorMetadataOnlyMode: true, // never send workflow data, only metadata
 });
 ```
+
+For a self-hosted Conductor, `DBOS_CONDUCTOR_URL` is its WebSocket URL: `ws://localhost:8090/` for a local trial, or the `wss://` URL of its TLS proxy in production. The API key comes from that Conductor's console, not https://console.dbos.dev.
+
+The same package provides the DBOS Transact Enterprise feature auto-upgrade (`autoUpgrade`, see `advanced-patching.md`). It also requires a key whose organization is entitled to it, which `DBOS.launch` checks with Conductor: the `conductorKey` in production or, in development without Conductor, `transactEnterpriseKey` in `DBOS.setConfig` (a Conductor API key from the DBOS Console). A missing package, key, or entitlement makes `DBOS.launch` throw `DBOSInitializationError`.
 
 ## Least-Privilege Deployment
 
