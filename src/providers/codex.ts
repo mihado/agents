@@ -4,6 +4,7 @@ import { spawnSync } from "node:child_process";
 import type { Provider } from "./types.js";
 import { listSkills } from "../skills/inventory/discover.js";
 import { validateFile, linkTarget, installSkills, checkLink } from "./shared/symlinks.js";
+import { MCP_ADD_TIMEOUT_MS, mcpAddTimedOut, reportMcpAddTimeout } from "./shared/mcp-add.js";
 
 function getHome(): string {
   return process.env.CODEX_HOME || path.join(os.homedir(), ".codex");
@@ -34,7 +35,11 @@ export const codex: Provider = {
 };
 
 export function installCodexMcp(codexPath: string, name: string, command: string, args: string[]): boolean {
-  const result = spawnSync(codexPath, ["mcp", "add", name, "--", command, ...args], { encoding: "utf8" });
+  const result = spawnSync(codexPath, ["mcp", "add", name, "--", command, ...args], { encoding: "utf8", timeout: MCP_ADD_TIMEOUT_MS });
+  if (mcpAddTimedOut(result)) {
+    reportMcpAddTimeout(codexPath, name, `Authenticate manually with \`${codexPath} mcp login ${name}\``);
+    process.exit(1);
+  }
   if (result.status !== 0) {
     if (checkCodexMcp(codexPath, name, command, args)) return false;
     console.error(`error   ${codexPath} mcp add ${name} failed:\n${result.stderr.trim()}`);
@@ -61,7 +66,11 @@ export function checkCodexMcp(codexPath: string, name: string, command: string, 
 }
 
 export function installCodexRemoteMcp(codexPath: string, name: string, url: string): boolean {
-  const result = spawnSync(codexPath, ["mcp", "add", name, "--url", url], { encoding: "utf8" });
+  const result = spawnSync(codexPath, ["mcp", "add", name, "--url", url], { encoding: "utf8", timeout: MCP_ADD_TIMEOUT_MS });
+  if (mcpAddTimedOut(result)) {
+    reportMcpAddTimeout(codexPath, name, `Authenticate manually with \`${codexPath} mcp login ${name}\``);
+    process.exit(1);
+  }
   if (result.status !== 0) {
     if (checkCodexRemoteMcp(codexPath, name, url)) return false;
     console.error(`error   ${codexPath} mcp add ${name} failed:\n${result.stderr.trim()}`);

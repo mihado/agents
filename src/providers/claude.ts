@@ -5,6 +5,7 @@ import { spawnSync } from "node:child_process";
 import type { Provider } from "./types.js";
 import { listSkills } from "../skills/inventory/discover.js";
 import { validateFile, linkTarget, installSkills, checkLink, pruneManagedSymlinks } from "./shared/symlinks.js";
+import { MCP_ADD_TIMEOUT_MS, mcpAddTimedOut, reportMcpAddTimeout } from "./shared/mcp-add.js";
 import { readJson } from "../core/commands.js";
 
 function getHome(): string {
@@ -85,7 +86,11 @@ export const claude: Provider = {
 };
 
 export function installClaudeMcp(claudePath: string, name: string, command: string, args: string[]): boolean {
-  const result = spawnSync(claudePath, ["mcp", "add", "--scope", "user", name, "--", command, ...args], { encoding: "utf8" });
+  const result = spawnSync(claudePath, ["mcp", "add", "--scope", "user", name, "--", command, ...args], { encoding: "utf8", timeout: MCP_ADD_TIMEOUT_MS });
+  if (mcpAddTimedOut(result)) {
+    reportMcpAddTimeout(claudePath, name, "Authenticate from Claude Code with /mcp");
+    process.exit(1);
+  }
   if (result.status !== 0) {
     const msg = result.stderr.trim();
     if (msg.includes("already exists") && checkClaudeMcp(name, command, args)) return false;
@@ -119,7 +124,11 @@ export function checkClaudeMcp(name: string, command: string, args: string[]): b
 }
 
 export function installClaudeRemoteMcp(claudePath: string, name: string, url: string): boolean {
-  const result = spawnSync(claudePath, ["mcp", "add", "--scope", "user", "--transport", "http", name, url], { encoding: "utf8" });
+  const result = spawnSync(claudePath, ["mcp", "add", "--scope", "user", "--transport", "http", name, url], { encoding: "utf8", timeout: MCP_ADD_TIMEOUT_MS });
+  if (mcpAddTimedOut(result)) {
+    reportMcpAddTimeout(claudePath, name, "Authenticate from Claude Code with /mcp");
+    process.exit(1);
+  }
   if (result.status !== 0) {
     const msg = result.stderr.trim();
     if (msg.includes("already exists") && checkClaudeRemoteMcp(name, url)) return false;

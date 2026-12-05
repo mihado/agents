@@ -5,6 +5,11 @@ import { installClaudeMcp, checkClaudeMcp, installClaudeRemoteMcp, checkClaudeRe
 import { fail } from "../core/commands.js";
 
 export function installMcp(root: string): void {
+  if (process.env.APM_SKIP_MCP === "1") {
+    console.log("skip     MCP sync (APM_SKIP_MCP=1)");
+    return;
+  }
+
   const manifest = loadMcpManifest(root);
   const tools = resolveTools();
 
@@ -33,6 +38,11 @@ export function installMcp(root: string): void {
 }
 
 export function checkMcp(root: string): void {
+  if (process.env.APM_SKIP_MCP === "1") {
+    console.log("skip     MCP check (APM_SKIP_MCP=1)");
+    return;
+  }
+
   const manifest = loadMcpManifest(root);
   const tools = resolveTools();
   let failures = 0;
