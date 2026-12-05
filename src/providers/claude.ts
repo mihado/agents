@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 import type { Provider } from "./types.js";
 import { listSkills } from "../skills/inventory/discover.js";
 import { validateFile, linkTarget, installSkills, checkLink, pruneManagedSymlinks } from "./shared/symlinks.js";
-import { MCP_ADD_TIMEOUT_MS, mcpAddTimedOut, reportMcpAddTimeout } from "./shared/mcp-add.js";
+import { MCP_ADD_TIMEOUT_MS, isHeadlessLinux, mcpAddTimedOut, reportMcpAddTimeout } from "./shared/mcp-add.js";
 import { readJson } from "../core/commands.js";
 
 function getHome(): string {
@@ -124,6 +124,10 @@ export function checkClaudeMcp(name: string, command: string, args: string[]): b
 }
 
 export function installClaudeRemoteMcp(claudePath: string, name: string, url: string): boolean {
+  if (isHeadlessLinux()) {
+    console.log(`skip     Claude ${name} (headless: no browser for OAuth; add from Claude Code with /mcp)`);
+    return false;
+  }
   const result = spawnSync(claudePath, ["mcp", "add", "--scope", "user", "--transport", "http", name, url], { encoding: "utf8", timeout: MCP_ADD_TIMEOUT_MS });
   if (mcpAddTimedOut(result)) {
     reportMcpAddTimeout(claudePath, name, "Authenticate from Claude Code with /mcp");

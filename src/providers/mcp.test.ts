@@ -8,7 +8,7 @@ import type { SpawnSyncReturns } from "node:child_process";
 import { installMcp, checkMcp } from "./mcp.js";
 import { installCodexRemoteMcp } from "./codex.js";
 import { installClaudeRemoteMcp } from "./claude.js";
-import { MCP_ADD_TIMEOUT_MS, mcpAddTimedOut } from "./shared/mcp-add.js";
+import { MCP_ADD_TIMEOUT_MS, isHeadlessLinux, mcpAddTimedOut } from "./shared/mcp-add.js";
 import { platformMcpArgs } from "./shared/mcp-args.js";
 
 function timeoutResult(): SpawnSyncReturns<string> {
@@ -77,6 +77,89 @@ describe("platformMcpArgs", () => {
 
   it("returns no args for remote servers", () => {
     expect(platformMcpArgs({ type: "remote", url: "https://example.com/mcp" }, "linux")).toEqual([]);
+  });
+});
+
+describe("isHeadlessLinux", () => {
+  const realPlatform = process.platform;
+
+  function stubPlatform(value: string): void {
+    Object.defineProperty(process, "platform", { value, configurable: true });
+  }
+
+  function withDisplayEnv(display: string | undefined, wayland: string | undefined, fn: () => void): void {
+    const savedDisplay = process.env.DISPLAY;
+    const savedWayland = process.env.WAYLAND_DISPLAY;
+    const savedPlatform = process.platform;
+    if (display === undefined) delete process.env.DISPLAY;
+    else process.env.DISPLAY = display;
+    if (wayland === undefined) delete process.env.WAYLAND_DISPLAY;
+    else process.env.WAYLAND_DISPLAY = wayland;
+    try {
+      fn();
+    } finally {
+      if (savedDisplay === undefined) delete process.env.DISPLAY;
+      else process.env.DISPLAY = savedDisplay;
+      if (savedWayland === undefined) delete process.env.WAYLAND_DISPLAY;
+      else process.env.WAYLAND_DISPLAY = savedWayland;
+      stubPlatform(savedPlatform);
+    }
+  }
+
+  it("is headless on Linux with no display server", () => {
+    withDisplayEnv(undefined, undefined, () => {
+      stubPlatform("linux");
+      expect(isHeadlessLinux()).toBe(true);
+    });
+  });
+
+  it("is not headless on Linux with X11", () => {
+    withDisplayEnv("localhost:10.0", undefined, () => {
+      stubPlatform("linux");
+      expect(isHeadlessLinux()).toBe(false);
+    });
+  });
+
+  it("is not headless on Linux with Wayland (incl. WSLg)", () => {
+    withDisplayEnv(undefined, "wayland-0", () => {
+      stubPlatform("linux");
+      expect(isHeadlessLinux()).toBe(false);
+    });
+  });
+
+  it("is never headless off Linux", () => {
+    withDisplayEnv(undefined, undefined, () => {
+      stubPlatform("darwin");
+      expect(isHeadlessLinux()).toBe(false);
+    });
+    expect(process.platform).toBe(realPlatform);
+  });
+
+  it("headless remote add skips instead of spawning", () => {
+    const logs: string[] = [];
+    vi.spyOn(console, "log").mockImplementation((msg: string) => {
+      logs.push(String(msg));
+    });
+    withDisplayEnv(undefined, undefined, () => {
+      stubPlatform("linux");
+      expect(installCodexRemoteMcp("/fake/codex", "linear", "https://mcp.linear.app/mcp")).toBe(false);
+      expect(installClaudeRemoteMcp("/fake/claude", "linear", "https://mcp.linear.app/mcp")).toBe(false);
+    });
+    expect(logs.join("\n")).toContain("headless");
+    expect(vi.mocked(spawnSync)).not.toHaveBeenCalled();
+  });
+
+  it("headed remote add still spawns with a timeout", () => {
+    withDisplayEnv(":0", undefined, () => {
+      stubPlatform("linux");
+      vi.mocked(spawnSync).mockReturnValue({ ...timeoutResult(), status: 0, signal: null, error: undefined });
+      expect(installCodexRemoteMcp("/fake/codex", "linear", "https://mcp.linear.app/mcp")).toBe(true);
+    });
+    expect(vi.mocked(spawnSync)).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.anything(),
+      expect.objectContaining({ timeout: MCP_ADD_TIMEOUT_MS }),
+    );
   });
 });
 

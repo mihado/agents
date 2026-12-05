@@ -8,6 +8,17 @@ import type { SpawnSyncReturns } from "node:child_process";
  */
 export const MCP_ADD_TIMEOUT_MS = 120_000;
 
+/**
+ * True on Linux with no display server. Browser OAuth (which remote `mcp add`
+ * can trigger) needs DISPLAY (X11, incl. SSH -X forwarding) or
+ * WAYLAND_DISPLAY (incl. WSLg); without either the localhost callback can
+ * never complete. macOS is excluded: a GUI session is effectively always
+ * present, and `open` works even over SSH.
+ */
+export function isHeadlessLinux(): boolean {
+  return process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY;
+}
+
 export function mcpAddTimedOut(result: SpawnSyncReturns<string>): boolean {
   return result.status !== 0 && (result.error as NodeJS.ErrnoException | undefined)?.code === "ETIMEDOUT";
 }

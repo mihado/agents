@@ -4,7 +4,7 @@ import { spawnSync } from "node:child_process";
 import type { Provider } from "./types.js";
 import { listSkills } from "../skills/inventory/discover.js";
 import { validateFile, linkTarget, installSkills, checkLink } from "./shared/symlinks.js";
-import { MCP_ADD_TIMEOUT_MS, mcpAddTimedOut, reportMcpAddTimeout } from "./shared/mcp-add.js";
+import { MCP_ADD_TIMEOUT_MS, isHeadlessLinux, mcpAddTimedOut, reportMcpAddTimeout } from "./shared/mcp-add.js";
 
 function getHome(): string {
   return process.env.CODEX_HOME || path.join(os.homedir(), ".codex");
@@ -66,6 +66,10 @@ export function checkCodexMcp(codexPath: string, name: string, command: string, 
 }
 
 export function installCodexRemoteMcp(codexPath: string, name: string, url: string): boolean {
+  if (isHeadlessLinux()) {
+    console.log(`skip     Codex ${name} (headless: no browser for OAuth; add where a browser exists, then \`codex mcp login ${name}\`)`);
+    return false;
+  }
   const result = spawnSync(codexPath, ["mcp", "add", name, "--url", url], { encoding: "utf8", timeout: MCP_ADD_TIMEOUT_MS });
   if (mcpAddTimedOut(result)) {
     reportMcpAddTimeout(codexPath, name, `Authenticate manually with \`${codexPath} mcp login ${name}\``);
