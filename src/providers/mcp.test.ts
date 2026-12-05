@@ -80,56 +80,53 @@ describe("platformMcpArgs", () => {
   });
 });
 
+const realPlatform = process.platform;
+
+function stubPlatform(value: string): void {
+  Object.defineProperty(process, "platform", { value, configurable: true });
+}
+
+function withEnv(display: string | undefined, wayland: string | undefined, platform: string, fn: () => void): void {
+  const savedDisplay = process.env.DISPLAY;
+  const savedWayland = process.env.WAYLAND_DISPLAY;
+  const savedPlatform = process.platform;
+  if (display === undefined) delete process.env.DISPLAY;
+  else process.env.DISPLAY = display;
+  if (wayland === undefined) delete process.env.WAYLAND_DISPLAY;
+  else process.env.WAYLAND_DISPLAY = wayland;
+  stubPlatform(platform);
+  try {
+    fn();
+  } finally {
+    if (savedDisplay === undefined) delete process.env.DISPLAY;
+    else process.env.DISPLAY = savedDisplay;
+    if (savedWayland === undefined) delete process.env.WAYLAND_DISPLAY;
+    else process.env.WAYLAND_DISPLAY = savedWayland;
+    stubPlatform(savedPlatform);
+  }
+}
+
 describe("isHeadlessLinux", () => {
-  const realPlatform = process.platform;
-
-  function stubPlatform(value: string): void {
-    Object.defineProperty(process, "platform", { value, configurable: true });
-  }
-
-  function withDisplayEnv(display: string | undefined, wayland: string | undefined, fn: () => void): void {
-    const savedDisplay = process.env.DISPLAY;
-    const savedWayland = process.env.WAYLAND_DISPLAY;
-    const savedPlatform = process.platform;
-    if (display === undefined) delete process.env.DISPLAY;
-    else process.env.DISPLAY = display;
-    if (wayland === undefined) delete process.env.WAYLAND_DISPLAY;
-    else process.env.WAYLAND_DISPLAY = wayland;
-    try {
-      fn();
-    } finally {
-      if (savedDisplay === undefined) delete process.env.DISPLAY;
-      else process.env.DISPLAY = savedDisplay;
-      if (savedWayland === undefined) delete process.env.WAYLAND_DISPLAY;
-      else process.env.WAYLAND_DISPLAY = savedWayland;
-      stubPlatform(savedPlatform);
-    }
-  }
-
   it("is headless on Linux with no display server", () => {
-    withDisplayEnv(undefined, undefined, () => {
-      stubPlatform("linux");
+    withEnv(undefined, undefined, "linux", () => {
       expect(isHeadlessLinux()).toBe(true);
     });
   });
 
   it("is not headless on Linux with X11", () => {
-    withDisplayEnv("localhost:10.0", undefined, () => {
-      stubPlatform("linux");
+    withEnv("localhost:10.0", undefined, "linux", () => {
       expect(isHeadlessLinux()).toBe(false);
     });
   });
 
   it("is not headless on Linux with Wayland (incl. WSLg)", () => {
-    withDisplayEnv(undefined, "wayland-0", () => {
-      stubPlatform("linux");
+    withEnv(undefined, "wayland-0", "linux", () => {
       expect(isHeadlessLinux()).toBe(false);
     });
   });
 
   it("is never headless off Linux", () => {
-    withDisplayEnv(undefined, undefined, () => {
-      stubPlatform("darwin");
+    withEnv(undefined, undefined, "darwin", () => {
       expect(isHeadlessLinux()).toBe(false);
     });
     expect(process.platform).toBe(realPlatform);
@@ -140,8 +137,7 @@ describe("isHeadlessLinux", () => {
     vi.spyOn(console, "log").mockImplementation((msg: string) => {
       logs.push(String(msg));
     });
-    withDisplayEnv(undefined, undefined, () => {
-      stubPlatform("linux");
+    withEnv(undefined, undefined, "linux", () => {
       expect(installCodexRemoteMcp("/fake/codex", "linear", "https://mcp.linear.app/mcp")).toBe(false);
       expect(installClaudeRemoteMcp("/fake/claude", "linear", "https://mcp.linear.app/mcp")).toBe(false);
     });
@@ -150,8 +146,7 @@ describe("isHeadlessLinux", () => {
   });
 
   it("headed remote add still spawns with a timeout", () => {
-    withDisplayEnv(":0", undefined, () => {
-      stubPlatform("linux");
+    withEnv(":0", undefined, "linux", () => {
       vi.mocked(spawnSync).mockReturnValue({ ...timeoutResult(), status: 0, signal: null, error: undefined });
       expect(installCodexRemoteMcp("/fake/codex", "linear", "https://mcp.linear.app/mcp")).toBe(true);
     });
@@ -195,7 +190,10 @@ describe("mcp add timeout", () => {
       throw new Error("process.exit:1");
     });
     mockTimeout();
-    expect(() => installCodexRemoteMcp("/fake/codex", "linear", "https://mcp.linear.app/mcp")).toThrow("process.exit:1");
+    // headed env: CI runners are headless Linux, which would take the skip path
+    withEnv(":0", undefined, "linux", () => {
+      expect(() => installCodexRemoteMcp("/fake/codex", "linear", "https://mcp.linear.app/mcp")).toThrow("process.exit:1");
+    });
     expect(errors.join("\n")).toContain("timed out");
     expect(errors.join("\n")).toContain("codex mcp login linear");
   });
@@ -209,7 +207,10 @@ describe("mcp add timeout", () => {
       throw new Error("process.exit:1");
     });
     mockTimeout();
-    expect(() => installClaudeRemoteMcp("/fake/claude", "linear", "https://mcp.linear.app/mcp")).toThrow("process.exit:1");
+    // headed env: CI runners are headless Linux, which would take the skip path
+    withEnv(":0", undefined, "linux", () => {
+      expect(() => installClaudeRemoteMcp("/fake/claude", "linear", "https://mcp.linear.app/mcp")).toThrow("process.exit:1");
+    });
     expect(errors.join("\n")).toContain("timed out");
     expect(errors.join("\n")).toContain("/mcp");
   });
