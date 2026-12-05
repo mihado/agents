@@ -117,6 +117,17 @@
   --shot-bg: #141318;
 }
 
+/* Traditional Chinese pages: TsangerJinKai02 has only mainland punctuation
+   (bottom-left, narrower than a character), so a Ming face whose punctuation
+   is centered and full width leads. PDF output gets the same swap in render.py. */
+:root:lang(zh-Hant), :root:lang(zh-TW), :root:lang(zh-HK), :root:lang(zh-MO) {
+  --serif: "Source Han Serif TC", "Noto Serif CJK TC", "Noto Serif TC", "Songti TC",
+           "PMingLiU", "TsangerJinKai02", Georgia, serif;
+  --mono:  "JetBrains Mono", "SF Mono", Consolas,
+           "Source Han Serif TC", "Noto Serif CJK TC", "Noto Serif TC", "Songti TC",
+           "PMingLiU", "TsangerJinKai02", monospace;
+}
+
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 
@@ -407,7 +418,6 @@ section { margin-bottom: 72px; }
   font-family: var(--serif);
   font-size: 14px;
   color: var(--olive);
-  font-style: italic;
   letter-spacing: 0.4px;
   margin: 0;
 }
@@ -475,7 +485,6 @@ section { margin-bottom: 72px; }
   font-size: 13px;
   color: var(--olive);
   font-weight: 400;
-  font-style: italic;
   line-height: 1.5;
   letter-spacing: 0.1px;
 }
@@ -816,7 +825,6 @@ footer.foot {
 .foot .colophon .links a:hover { color: var(--brand); }
 .foot .colophon .ethos {
   color: var(--olive);
-  font-style: italic;
   line-height: 1.55;
   max-width: 360px;
   margin-left: auto;
@@ -881,13 +889,21 @@ footer.foot {
 @media (max-width: 480px) {
   .hero h1 { font-size: 48px; }
   .hero .tagline { font-size: 16px; }
-  .hero-cta { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .hero-cta { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px; }
   .btn-primary,
-  .btn-ghost { min-width: 0; padding: 13px 16px; justify-content: center; }
-  /* The two hero buttons share one row, each as wide as its label plus an equal
-     share of the rest, and wrap to two full rows when a long label does not fit. */
+  .btn-ghost { min-width: 0; padding: 10px 24px; justify-content: center; }
+  /* The two hero buttons keep their label's width, 42px tall with 22px sides,
+     at least 128px wide and 12px apart, and wrap to a second row only when a
+     long label does not fit; under 375px the sides drop to 14. The quiet
+     button's hairline mixes 60% --line into ivory: 1px of --line is three
+     device pixels on a phone and reads heavy. */
   .hero-cta .btn-primary,
-  .hero-cta .btn-ghost { flex: 1 1 auto; white-space: nowrap; }
+  .hero-cta .btn-ghost { flex: 0 0 auto; min-width: 128px; height: 42px; padding: 0 22px; white-space: nowrap; }
+  .hero-cta .btn-ghost { border-color: color-mix(in srgb, var(--line) 60%, var(--ivory)); }
+  @media (max-width: 374px) {
+    .hero-cta .btn-primary,
+    .hero-cta .btn-ghost { min-width: 0; padding: 0 14px; }
+  }
   .gallery-caption {
     min-height: auto;
     flex-direction: column;

@@ -4,7 +4,7 @@ description: DBOS Go SDK for building reliable, fault-tolerant applications with
 license: MIT
 metadata:
   author: dbos
-  version: "2.2.0"
+  version: "2.3.0"
   organization: DBOS
   date: October 2026
   abstract: Comprehensive guide for building fault-tolerant Go applications with DBOS. Covers workflows, steps, queues, communication patterns, and best practices for durable execution.
@@ -50,7 +50,7 @@ Install the DBOS Go module (v1):
 go get github.com/dbos-inc/dbos-transact-golang/dbos@latest
 ```
 
-Connecting to DBOS Conductor (setting `ConductorAPIKey`, or running in DBOS Cloud) requires importing `go.dbos.dev/dbos-enterprise-go` (`go get go.dbos.dev/dbos-enterprise-go`), with a blank import anywhere in the program; otherwise `dbos.NewContext` fails with an initialization error:
+Connecting to DBOS Conductor (setting `ConductorAPIKey`, or running in DBOS Cloud) and auto-upgrading workflows (`AutoUpgrade` in `dbos.Config`, or `dbos.WithAutoUpgrade(true)` at registration) require DBOS Enterprise for Go, at the same minor version as the core module (`go get go.dbos.dev/dbos-enterprise-go@v1.8.0`), with a blank import anywhere in the program; otherwise `dbos.NewContext` (or `dbos.Launch`, for a workflow enrolled with `WithAutoUpgrade`) fails with an initialization error:
 
 ```go
 import _ "go.dbos.dev/dbos-enterprise-go"
@@ -125,6 +125,24 @@ func myWorkflow(ctx dbos.Context, input string) (string, error) {
 
 Database writes that must happen exactly once belong in a datasource transaction (`dbos.RunAsTransaction`), not a step (see `references/step-transactions.md`).
 
+### Connecting to Conductor
+
+DBOS applications run without Conductor. Add it when the user asks for it, or for what it provides: workflow recovery across processes, observability, alerting, visualization, managing workflows from a console, or DBOS Transact Enterprise features such as suspending workflows and auto-upgrade. Conductor is either DBOS-hosted (https://console.dbos.dev) or self-hosted on the user's own infrastructure. The choice is the user's: if they haven't made it, ask, describing both neutrally (see `references/lifecycle-config.md`), and don't recommend either. Users who don't want workflow data to leave their infrastructure often self-host.
+
+Write the configuration so the same code works with either, leaving the choice to the environment (with the enterprise import above):
+
+```go
+ctx, err := dbos.NewContext(context.Background(), dbos.Config{
+	AppName:         "my-app",
+	DatabaseURL:     os.Getenv("DBOS_SYSTEM_DATABASE_URL"),
+	ConductorAPIKey: os.Getenv("DBOS_CONDUCTOR_KEY"), // empty: no Conductor
+	ConductorURL:    os.Getenv("DBOS_CONDUCTOR_URL"), // empty: DBOS-hosted Conductor
+})
+```
+
+- DBOS-hosted: register the app and create an API key at https://console.dbos.dev, then set `DBOS_CONDUCTOR_KEY`
+- Self-hosted: deploy Conductor with the `dbos-conductor-self-hosting` skill, register the app and create an API key in that Conductor's console, then set `DBOS_CONDUCTOR_KEY` and `DBOS_CONDUCTOR_URL` (its WebSocket URL, such as `ws://localhost:8090/`)
+
 ### Key Constraints
 
 - Do NOT start or enqueue workflows from within steps
@@ -135,6 +153,7 @@ Database writes that must happen exactly once belong in a datasource transaction
 - All workflows MUST be registered, and all datasources created with `dbos.NewDataSource`, before calling `Launch()`; queues are registered with `dbos.RegisterQueue` and persisted in the database
 - Starting a workflow with an ID already in use returns the existing workflow by default; pass `dbos.WithWorkflowIDReusePolicy(dbos.WorkflowIDReusePolicyReject)` to get `dbos.ErrWorkflowIDInUse` instead (see `references/pattern-idempotency.md`)
 - A panic in a workflow does not crash the process: DBOS records it as the workflow's error (`dbos.ErrWorkflowPanic`)
+- Do NOT set `EnablePatching` (deprecated in v1.8.0): `dbos.Patch` and `dbos.DeprecatePatch` work without it. To let patched code recover older workflows, pin `ApplicationVersion` or use auto-upgrade (see `references/advanced-patching.md`)
 
 ## How to Use
 

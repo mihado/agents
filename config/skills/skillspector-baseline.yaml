@@ -1,0 +1,1109 @@
+# SkillSpector baseline — findings listed here are suppressed on future scans.
+# Edit 'reason' fields and add glob 'rules' as needed. See docs/SUPPRESSION.md.
+version: 1
+rules: []
+fingerprints:
+- hash: sha256:8ea7b2eeb871a63a
+  rule_id: AST4
+  file: design/kami/scripts/math_render.py
+  reason: Accepted 2026-12-05
+- hash: sha256:eb2b0f3340956efe
+  rule_id: AST4
+  file: design/kami/scripts/math_render.py
+  reason: Accepted 2026-12-05
+- hash: sha256:3aaad8a7e3a59815
+  rule_id: AST4
+  file: design/kami/scripts/math_render.py
+  reason: Accepted 2026-12-05
+- hash: sha256:51cbe175e175ef35
+  rule_id: AST7
+  file: design/kami/scripts/optional_deps.py
+  reason: Accepted 2026-12-05
+- hash: sha256:4c026befed205d34
+  rule_id: AST4
+  file: design/kami/scripts/optional_deps.py
+  reason: Accepted 2026-12-05
+- hash: sha256:8c49298c44e3d9d5
+  rule_id: AST4
+  file: design/kami/scripts/render.py
+  reason: Accepted 2026-12-05
+- hash: sha256:15e80ea19e9972aa
+  rule_id: AST4
+  file: design/kami/scripts/render.py
+  reason: Accepted 2026-12-05
+- hash: sha256:da4a313aad1352fa
+  rule_id: AST4
+  file: design/kami/scripts/verify.py
+  reason: Accepted 2026-12-05
+- hash: sha256:560502ec4e0310e2
+  rule_id: AST7
+  file: engineering/weaviate/scripts/explore_collection.py
+  reason: Accepted 2026-12-05
+- hash: sha256:07c75eb79928e9dc
+  rule_id: RP1
+  file: design/impeccable/reference/doctor.md
+  reason: Accepted 2026-12-05
+- hash: sha256:a75f6a12a767d8ef
+  rule_id: RP1
+  file: design/impeccable/reference/hooks.md
+  reason: Accepted 2026-12-05
+- hash: sha256:811e6ab78517889b
+  rule_id: RP1
+  file: design/impeccable/reference/init.md
+  reason: Accepted 2026-12-05
+- hash: sha256:cabd5d1443f537d9
+  rule_id: RP1
+  file: design/kami/references/production.md
+  reason: Accepted 2026-12-05
+- hash: sha256:f6041a2faed03bfd
+  rule_id: RP1
+  file: design/kami/references/production.md
+  reason: Accepted 2026-12-05
+- hash: sha256:492e801fb55d6d2f
+  rule_id: RP1
+  file: design/kami/references/production.md
+  reason: Accepted 2026-12-05
+- hash: sha256:8bee48da204093b2
+  rule_id: RP1
+  file: design/kami/references/production.md
+  reason: Accepted 2026-12-05
+- hash: sha256:cc8e184ba112303f
+  rule_id: RP1
+  file: design/kami/scripts/check-update.sh
+  reason: Accepted 2026-12-05
+- hash: sha256:5e2d58f0c3d9eaa7
+  rule_id: RP1
+  file: design/kami/scripts/shared.py
+  reason: Accepted 2026-12-05
+- hash: sha256:dd9e5dc15ee3ee1b
+  rule_id: RP1
+  file: engineering/browser-testing-with-devtools/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:47e84082c9217b34
+  rule_id: RP1
+  file: engineering/ci-cd-and-automation/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:e2dcf0e78c50dad6
+  rule_id: RP1
+  file: engineering/ci-cd-and-automation/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:39493c8bc75c8da4
+  rule_id: RP1
+  file: engineering/ci-cd-and-automation/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:36bba4e30ba4910e
+  rule_id: RP1
+  file: engineering/ci-cd-and-automation/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:c13e18b85f5448b8
+  rule_id: RP1
+  file: engineering/ci-cd-and-automation/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:6864d6a5fdcdbe8d
+  rule_id: RP1
+  file: engineering/ci-cd-and-automation/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:d549d44cde63eebc
+  rule_id: RP1
+  file: engineering/ci-cd-and-automation/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:6721c27d3ed4b7a6
+  rule_id: RP1
+  file: engineering/code-review-and-quality/references/shared/performance-checklist.md
+  reason: Accepted 2026-12-05
+- hash: sha256:e3e9fb8790d01ef4
+  rule_id: RP1
+  file: engineering/code-review-and-quality/references/shared/performance-checklist.md
+  reason: Accepted 2026-12-05
+- hash: sha256:ea09c44b00fcfe85
+  rule_id: RP1
+  file: engineering/code-review-and-quality/references/shared/performance-checklist.md
+  reason: Accepted 2026-12-05
+- hash: sha256:7ccab5d6eb0410b8
+  rule_id: RP1
+  file: engineering/context-engineering/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:3550cf2576a8d441
+  rule_id: RP1
+  file: engineering/dbos-typescript/references/advanced-shared-database.md
+  reason: Accepted 2026-12-05
+- hash: sha256:3550cf2576a8d441
+  rule_id: RP1
+  file: engineering/dbos-typescript/references/advanced-shared-database.md
+  reason: Accepted 2026-12-05
+- hash: sha256:3550cf2576a8d441
+  rule_id: RP1
+  file: engineering/dbos-typescript/references/advanced-shared-database.md
+  reason: Accepted 2026-12-05
+- hash: sha256:22d4ddc1c04066d2
+  rule_id: RP1
+  file: engineering/dbos-typescript/references/advanced-upgrading.md
+  reason: Accepted 2026-12-05
+- hash: sha256:00692edce4bf7d75
+  rule_id: RP1
+  file: engineering/dbos-typescript/references/client-setup.md
+  reason: Accepted 2026-12-05
+- hash: sha256:e774b3f427f7f92d
+  rule_id: RP1
+  file: engineering/dbos-typescript/references/lifecycle-config.md
+  reason: Accepted 2026-12-05
+- hash: sha256:f8c797b9882b3d64
+  rule_id: RP1
+  file: engineering/dbos-typescript/references/lifecycle-config.md
+  reason: Accepted 2026-12-05
+- hash: sha256:e13f163d7e4ff2aa
+  rule_id: RP1
+  file: engineering/dbos-typescript/references/lifecycle-config.md
+  reason: Accepted 2026-12-05
+- hash: sha256:2b5bf3f986f19a82
+  rule_id: RP1
+  file: engineering/dbos-typescript/references/lifecycle-config.md
+  reason: Accepted 2026-12-05
+- hash: sha256:616ce79b67fd5361
+  rule_id: RP1
+  file: engineering/dbos-typescript/references/lifecycle-config.md
+  reason: Accepted 2026-12-05
+- hash: sha256:78cab089dc05f9ce
+  rule_id: RP1
+  file: engineering/dbos-typescript/references/step-transactions.md
+  reason: Accepted 2026-12-05
+- hash: sha256:6f77582977362c22
+  rule_id: RP1
+  file: engineering/deprecation-and-migration/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:60dc45ee3fd7a185
+  rule_id: RP1
+  file: engineering/git-workflow-and-versioning/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:dc440e3889fe36fb
+  rule_id: RP1
+  file: engineering/incremental-implementation/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:a923d24b768850ec
+  rule_id: RP1
+  file: engineering/performance-optimization/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:297fb36fd59166d9
+  rule_id: RP1
+  file: engineering/performance-optimization/references/shared/performance-checklist.md
+  reason: Accepted 2026-12-05
+- hash: sha256:6d216c524054a834
+  rule_id: RP1
+  file: engineering/performance-optimization/references/shared/performance-checklist.md
+  reason: Accepted 2026-12-05
+- hash: sha256:fefe0ca1b7d8bc6f
+  rule_id: RP1
+  file: engineering/performance-optimization/references/shared/performance-checklist.md
+  reason: Accepted 2026-12-05
+- hash: sha256:b5d18d2d0107effd
+  rule_id: RP1
+  file: engineering/shipping-and-launch/references/shared/performance-checklist.md
+  reason: Accepted 2026-12-05
+- hash: sha256:539fae1a87f4069d
+  rule_id: RP1
+  file: engineering/shipping-and-launch/references/shared/performance-checklist.md
+  reason: Accepted 2026-12-05
+- hash: sha256:311150f0bde4336e
+  rule_id: RP1
+  file: engineering/shipping-and-launch/references/shared/performance-checklist.md
+  reason: Accepted 2026-12-05
+- hash: sha256:3d82eadda8babaf0
+  rule_id: RP1
+  file: engineering/weaviate-cookbooks/references/frontend_interface.md
+  reason: Accepted 2026-12-05
+- hash: sha256:03fa1717cbb71421
+  rule_id: RP1
+  file: engineering/weaviate-cookbooks/references/frontend_interface.md
+  reason: Accepted 2026-12-05
+- hash: sha256:0858f32373d72982
+  rule_id: RP1
+  file: engineering/weaviate-cookbooks/references/frontend_interface.md
+  reason: Accepted 2026-12-05
+- hash: sha256:542adaa4180b4d42
+  rule_id: AS1
+  file: design/hallmark/references/flow.md
+  reason: Accepted 2026-12-05
+- hash: sha256:b28ae6fa2436a187
+  rule_id: AS1
+  file: design/impeccable/reference/hooks.md
+  reason: Accepted 2026-12-05
+- hash: sha256:c6ec80b26c8eeba9
+  rule_id: AS1
+  file: design/impeccable/reference/hooks.md
+  reason: Accepted 2026-12-05
+- hash: sha256:b3c579c2887b63e1
+  rule_id: AS3
+  file: engineering/spec-driven-development/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:b3c579c2887b63e1
+  rule_id: AS3
+  file: engineering/spec-driven-development/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:b3c579c2887b63e1
+  rule_id: AS3
+  file: engineering/spec-driven-development/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:4f8ffec4cc32fa4d
+  rule_id: AR2
+  file: design/design-everyday-things/references/constraints.md
+  reason: Accepted 2026-12-05
+- hash: sha256:2b85d169bd3801e7
+  rule_id: AR2
+  file: design/impeccable/agents/impeccable_finish_reviewer.toml
+  reason: Accepted 2026-12-05
+- hash: sha256:5c1ae79e9af3d84c
+  rule_id: AR2
+  file: design/impeccable/agents/impeccable_finish_reviewer.toml
+  reason: Accepted 2026-12-05
+- hash: sha256:884064ffdb5fab7d
+  rule_id: AR2
+  file: design/impeccable/reference/critique.md
+  reason: Accepted 2026-12-05
+- hash: sha256:3463aaf3aef7090b
+  rule_id: AR2
+  file: design/impeccable/reference/degraded/finish-reviewer.md
+  reason: Accepted 2026-12-05
+- hash: sha256:74efbad48b0970b4
+  rule_id: AR2
+  file: design/impeccable/reference/degraded/finish-reviewer.md
+  reason: Accepted 2026-12-05
+- hash: sha256:ca6af3f8a68c1958
+  rule_id: AR2
+  file: design/impeccable/reference/new-work.md
+  reason: Accepted 2026-12-05
+- hash: sha256:226f8146bebd057c
+  rule_id: AR2
+  file: design/kami/references/brand-profile.md
+  reason: Accepted 2026-12-05
+- hash: sha256:0506caece32832da
+  rule_id: AR1
+  file: design/kami/references/design.md
+  reason: Accepted 2026-12-05
+- hash: sha256:6b06c1b0b18a92a7
+  rule_id: AR2
+  file: engineering/shipping-and-launch/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:0dc06e7386d6c294
+  rule_id: E1
+  file: design/hallmark/scripts/fixtures/exemplars/modern-minimal.html
+  reason: Accepted 2026-12-05
+- hash: sha256:2ff4a3566962f657
+  rule_id: E1
+  file: design/hallmark/scripts/imagegen.mjs
+  reason: Accepted 2026-12-05
+- hash: sha256:83ffc029e28cfdf3
+  rule_id: E1
+  file: design/impeccable/scripts/live-browser.js
+  reason: Accepted 2026-12-05
+- hash: sha256:a5a92abf309e1224
+  rule_id: E1
+  file: design/impeccable/scripts/live-browser.js
+  reason: Accepted 2026-12-05
+- hash: sha256:5a0e3ea4908722de
+  rule_id: E2
+  file: design/kami/scripts/math_render.py
+  reason: Accepted 2026-12-05
+- hash: sha256:d46bbfc7aa90db00
+  rule_id: E4
+  file: engineering/context-engineering/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:e213c3c3beb4eb11
+  rule_id: E2
+  file: engineering/dbos-python/references/advanced-patching.md
+  reason: Accepted 2026-12-05
+- hash: sha256:9d653d0795a6206c
+  rule_id: E2
+  file: engineering/weaviate-cookbooks/references/async_client.md
+  reason: Accepted 2026-12-05
+- hash: sha256:87f67caad715c8a2
+  rule_id: E2
+  file: engineering/weaviate/scripts/weaviate_conn.py
+  reason: Accepted 2026-12-05
+- hash: sha256:39a15695539f41f9
+  rule_id: E4
+  file: product/obviously-awesome/references/team-exercise.md
+  reason: Accepted 2026-12-05
+- hash: sha256:2cd8ab7373ccfc03
+  rule_id: EA3
+  file: design/hallmark/LICENSE
+  reason: Accepted 2026-12-05
+- hash: sha256:687dfd05f6ff95e3
+  rule_id: EA2
+  file: design/impeccable/agents/impeccable_documenter.toml
+  reason: Accepted 2026-12-05
+- hash: sha256:b079c920de503e66
+  rule_id: EA2
+  file: design/impeccable/agents/impeccable_finish_reviewer.toml
+  reason: Accepted 2026-12-05
+- hash: sha256:2d9057e00efcf73f
+  rule_id: EA2
+  file: design/impeccable/agents/impeccable_finish_reviewer.toml
+  reason: Accepted 2026-12-05
+- hash: sha256:2d9057e00efcf73f
+  rule_id: EA2
+  file: design/impeccable/agents/impeccable_finish_reviewer.toml
+  reason: Accepted 2026-12-05
+- hash: sha256:f7f8b589857d9700
+  rule_id: EA2
+  file: design/impeccable/agents/impeccable_finish_reviewer.toml
+  reason: Accepted 2026-12-05
+- hash: sha256:acc49213861846f9
+  rule_id: EA2
+  file: design/impeccable/reference/audit.md
+  reason: Accepted 2026-12-05
+- hash: sha256:5cb19790ff2be0a6
+  rule_id: EA2
+  file: design/impeccable/reference/audit.native.md
+  reason: Accepted 2026-12-05
+- hash: sha256:7e33efd8ee1906ef
+  rule_id: EA2
+  file: design/impeccable/reference/critique-rubric.md
+  reason: Accepted 2026-12-05
+- hash: sha256:689f53df68987a75
+  rule_id: EA2
+  file: design/impeccable/reference/degraded/documenter.md
+  reason: Accepted 2026-12-05
+- hash: sha256:76677c5729376d4c
+  rule_id: EA2
+  file: design/impeccable/reference/degraded/finish-reviewer.md
+  reason: Accepted 2026-12-05
+- hash: sha256:66832bf78abebcd0
+  rule_id: EA2
+  file: design/impeccable/reference/degraded/finish-reviewer.md
+  reason: Accepted 2026-12-05
+- hash: sha256:66832bf78abebcd0
+  rule_id: EA2
+  file: design/impeccable/reference/degraded/finish-reviewer.md
+  reason: Accepted 2026-12-05
+- hash: sha256:f09b8063d9bb6eb2
+  rule_id: EA2
+  file: design/impeccable/reference/degraded/finish-reviewer.md
+  reason: Accepted 2026-12-05
+- hash: sha256:b5af930196574d1d
+  rule_id: EA2
+  file: design/impeccable/reference/delight.md
+  reason: Accepted 2026-12-05
+- hash: sha256:4c40a4055cb7c1ea
+  rule_id: EA2
+  file: design/impeccable/reference/document.md
+  reason: Accepted 2026-12-05
+- hash: sha256:4650f04e4f69a0aa
+  rule_id: EA2
+  file: design/impeccable/reference/init.md
+  reason: Accepted 2026-12-05
+- hash: sha256:a95964ef9a7e65c6
+  rule_id: EA2
+  file: design/impeccable/reference/new-work.md
+  reason: Accepted 2026-12-05
+- hash: sha256:cdfc62ee6d2e9e57
+  rule_id: EA2
+  file: design/impeccable/reference/visualize.md
+  reason: Accepted 2026-12-05
+- hash: sha256:c95e0d43f9fc08a5
+  rule_id: EA2
+  file: design/impeccable/reference/visualize.md
+  reason: Accepted 2026-12-05
+- hash: sha256:9c3b454147c373af
+  rule_id: EA2
+  file: design/improve-retention/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:eb31339b44a74c0f
+  rule_id: EA3
+  file: design/kami/LICENSE
+  reason: Accepted 2026-12-05
+- hash: sha256:59c587fc4b7848e5
+  rule_id: EA2
+  file: design/kami/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:a3aa4db73f116058
+  rule_id: EA3
+  file: design/kami/assets/fonts/LICENSE-JetBrainsMono.txt
+  reason: Accepted 2026-12-05
+- hash: sha256:c474cbed209afb99
+  rule_id: EA3
+  file: design/kami/assets/fonts/LICENSE-SourceHanSerifK.txt
+  reason: Accepted 2026-12-05
+- hash: sha256:9d26d0dd078fc9e1
+  rule_id: EA2
+  file: design/kami/scripts/deliver.py
+  reason: Accepted 2026-12-05
+- hash: sha256:a720e308c3d5a2c9
+  rule_id: EA3
+  file: engineering/clean-code/LICENSE
+  reason: Accepted 2026-12-05
+- hash: sha256:7cfc08bf7822d7ec
+  rule_id: EA3
+  file: engineering/code-simplification/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:45c074aa6f7bbe8e
+  rule_id: EA2
+  file: engineering/context-engineering/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:bd91b499bc67f7b1
+  rule_id: EA2
+  file: engineering/context-engineering/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:b5c9b66b14db085b
+  rule_id: EA2
+  file: engineering/planning-and-task-breakdown/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:4910680d91b2f75c
+  rule_id: EA2
+  file: engineering/planning-and-task-breakdown/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:4348f726046b5c4c
+  rule_id: EA2
+  file: engineering/security-and-hardening/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:b8df88368dd29e31
+  rule_id: EA2
+  file: engineering/spec-driven-development/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:bbf99c94e1812e89
+  rule_id: EA2
+  file: engineering/test-driven-development/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:ecab6603ab44c542
+  rule_id: EA3
+  file: engineering/typesafe-ai/LICENSE
+  reason: Accepted 2026-12-05
+- hash: sha256:79423dc1a18f8c9a
+  rule_id: EA2
+  file: engineering/using-agent-skills/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:5e5ae3457d825f1b
+  rule_id: EA2
+  file: engineering/using-agent-skills/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:1ecd77c713347865
+  rule_id: EA2
+  file: productivity/work-humanizer/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:be2932e16f8b5886
+  rule_id: EA2
+  file: productivity/work-humanizer/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:1ff7963681cf95ff
+  rule_id: EA2
+  file: workflow/wf-conductor/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:20d04b899ddfc367
+  rule_id: MP3
+  file: design/impeccable/reference/colorize.md
+  reason: Accepted 2026-12-05
+- hash: sha256:7290febcc77bd258
+  rule_id: MP3
+  file: design/impeccable/reference/mode-operate.md
+  reason: Accepted 2026-12-05
+- hash: sha256:18733d5728622c75
+  rule_id: MP1
+  file: design/impeccable/scripts/live-browser.js
+  reason: Accepted 2026-12-05
+- hash: sha256:f0ff8871fd0bd66d
+  rule_id: MP2
+  file: design/kami/CHEATSHEET.md
+  reason: Accepted 2026-12-05
+- hash: sha256:92146ff4429c5f34
+  rule_id: MP2
+  file: design/kami/CHEATSHEET.md
+  reason: Accepted 2026-12-05
+- hash: sha256:834af81a1b3deaa6
+  rule_id: MP2
+  file: design/kami/CHEATSHEET.md
+  reason: Accepted 2026-12-05
+- hash: sha256:72d508ad5729b954
+  rule_id: MP2
+  file: design/kami/CHEATSHEET.md
+  reason: Accepted 2026-12-05
+- hash: sha256:72a3cc3786c2765e
+  rule_id: MP2
+  file: design/kami/scripts/checks.py
+  reason: Accepted 2026-12-05
+- hash: sha256:0afd6200e86c6ca8
+  rule_id: MP2
+  file: design/kami/scripts/diagram_geometry.py
+  reason: Accepted 2026-12-05
+- hash: sha256:8eed8580925a1bcf
+  rule_id: MP3
+  file: engineering/security-and-hardening/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:1c972f017d86f636
+  rule_id: OH1
+  file: design/kami/scripts/math_render.py
+  reason: Accepted 2026-12-05
+- hash: sha256:6ccf2572bcda271c
+  rule_id: OH1
+  file: design/kami/scripts/optional_deps.py
+  reason: Accepted 2026-12-05
+- hash: sha256:118f5e49afc2a00e
+  rule_id: OH1
+  file: design/kami/scripts/render.py
+  reason: Accepted 2026-12-05
+- hash: sha256:98b3d202b3c4b379
+  rule_id: PE3
+  file: design/hallmark/scripts/capture.test.mjs
+  reason: Accepted 2026-12-05
+- hash: sha256:2668b430bbd47f18
+  rule_id: PE3
+  file: design/hallmark/scripts/fixtures/imagegen/imagegen.test.mjs
+  reason: Accepted 2026-12-05
+- hash: sha256:b9ca7b2ebb939bad
+  rule_id: PE3
+  file: design/hallmark/scripts/fixtures/imagegen/imagegen.test.mjs
+  reason: Accepted 2026-12-05
+- hash: sha256:afb5a33dd2405da7
+  rule_id: PE3
+  file: design/hallmark/scripts/photos.json
+  reason: Accepted 2026-12-05
+- hash: sha256:afb5a33dd2405da7
+  rule_id: PE3
+  file: design/hallmark/scripts/photos.json
+  reason: Accepted 2026-12-05
+- hash: sha256:b813bcf6a387de18
+  rule_id: PE3
+  file: design/impeccable/reference/foundations.md
+  reason: Accepted 2026-12-05
+- hash: sha256:f68bbe25ed7619ed
+  rule_id: PE3
+  file: design/ios-hig-design/references/keyboard-input.md
+  reason: Accepted 2026-12-05
+- hash: sha256:4d82635f70055eb4
+  rule_id: PE3
+  file: design/ios-hig-design/references/keyboard-input.md
+  reason: Accepted 2026-12-05
+- hash: sha256:6d12ea2da817cbef
+  rule_id: PE2
+  file: design/kami/scripts/optional_deps.py
+  reason: Accepted 2026-12-05
+- hash: sha256:0f0d06b2c591721b
+  rule_id: PE2
+  file: design/kami/scripts/optional_deps.py
+  reason: Accepted 2026-12-05
+- hash: sha256:1dcfdd6c7cb02f6b
+  rule_id: PE3
+  file: engineering/context-engineering/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:2565ffe6470bec2e
+  rule_id: PE3
+  file: engineering/improve/references/audit-playbook.md
+  reason: Accepted 2026-12-05
+- hash: sha256:bd0f360fcf258ba5
+  rule_id: PE3
+  file: engineering/security-and-hardening/references/hardening-patterns.md
+  reason: Accepted 2026-12-05
+- hash: sha256:17367898c59f4657
+  rule_id: PE3
+  file: engineering/security-and-hardening/references/hardening-patterns.md
+  reason: Accepted 2026-12-05
+- hash: sha256:dd762410dd99e4d9
+  rule_id: PE3
+  file: engineering/weaviate-cookbooks/references/project_setup.md
+  reason: Accepted 2026-12-05
+- hash: sha256:8f338930b77f6751
+  rule_id: PE2
+  file: engineering/weaviate/scripts/import.py
+  reason: Accepted 2026-12-05
+- hash: sha256:0d7075b0daabb538
+  rule_id: P2
+  file: design/hallmark/scripts/fixtures/eyebrow-pass/index.html
+  reason: Accepted 2026-12-05
+- hash: sha256:271584d9d85b5457
+  rule_id: P2
+  file: design/hallmark/scripts/fixtures/eyebrow-pass/index.html
+  reason: Accepted 2026-12-05
+- hash: sha256:bfa2a32b0ad09f12
+  rule_id: P2
+  file: design/hallmark/scripts/fixtures/tailwind-fail/index.html
+  reason: Accepted 2026-12-05
+- hash: sha256:8064e3ff8414d032
+  rule_id: P2
+  file: design/hallmark/scripts/fixtures/waiver/index.html
+  reason: Accepted 2026-12-05
+- hash: sha256:c243c22b31b35aca
+  rule_id: P2
+  file: design/hallmark/scripts/sloplint.mjs
+  reason: Accepted 2026-12-05
+- hash: sha256:7cb860c947db63c9
+  rule_id: P2
+  file: design/hallmark/scripts/sloplint.mjs
+  reason: Accepted 2026-12-05
+- hash: sha256:de2216d703cf3873
+  rule_id: P2
+  file: design/kami/assets/diagrams/architecture-board.html
+  reason: Accepted 2026-12-05
+- hash: sha256:0d0314fa044f4f91
+  rule_id: P2
+  file: design/kami/assets/diagrams/architecture-board.html
+  reason: Accepted 2026-12-05
+- hash: sha256:0e9d495c35584f14
+  rule_id: P2
+  file: design/kami/assets/diagrams/architecture.html
+  reason: Accepted 2026-12-05
+- hash: sha256:10a0540e251bb0b2
+  rule_id: P2
+  file: design/kami/assets/diagrams/architecture.html
+  reason: Accepted 2026-12-05
+- hash: sha256:f0adffc3891132e0
+  rule_id: P2
+  file: design/kami/assets/diagrams/flowchart.html
+  reason: Accepted 2026-12-05
+- hash: sha256:f64065dff30b3831
+  rule_id: P2
+  file: design/kami/assets/diagrams/layer-stack.html
+  reason: Accepted 2026-12-05
+- hash: sha256:5dd35e5bff04c35d
+  rule_id: P2
+  file: design/kami/assets/diagrams/quadrant.html
+  reason: Accepted 2026-12-05
+- hash: sha256:029e8eabd39447f0
+  rule_id: P2
+  file: design/kami/assets/diagrams/state-machine.html
+  reason: Accepted 2026-12-05
+- hash: sha256:079fdc9fd0ff8675
+  rule_id: P2
+  file: design/kami/assets/diagrams/swimlane.html
+  reason: Accepted 2026-12-05
+- hash: sha256:d3c440a2e6343f24
+  rule_id: P2
+  file: design/kami/assets/diagrams/timeline.html
+  reason: Accepted 2026-12-05
+- hash: sha256:1ed07de25a0c8767
+  rule_id: P2
+  file: design/kami/assets/diagrams/tree.html
+  reason: Accepted 2026-12-05
+- hash: sha256:3ff803edf0ed0577
+  rule_id: P2
+  file: design/kami/assets/diagrams/tree.html
+  reason: Accepted 2026-12-05
+- hash: sha256:eb5489d678c4c65a
+  rule_id: P2
+  file: design/kami/assets/diagrams/venn.html
+  reason: Accepted 2026-12-05
+- hash: sha256:30711f54bee017cf
+  rule_id: P2
+  file: design/kami/assets/templates/changelog-en.html
+  reason: Accepted 2026-12-05
+- hash: sha256:fc243fbb54bf626f
+  rule_id: P2
+  file: design/kami/assets/templates/changelog-ko.html
+  reason: Accepted 2026-12-05
+- hash: sha256:656cb2f5ef4ec012
+  rule_id: P2
+  file: design/kami/assets/templates/changelog.html
+  reason: Accepted 2026-12-05
+- hash: sha256:6b855f1c3b2b5f10
+  rule_id: P2
+  file: design/kami/assets/templates/equity-report-en.html
+  reason: Accepted 2026-12-05
+- hash: sha256:da64176056cc83fa
+  rule_id: P2
+  file: design/kami/assets/templates/equity-report-en.html
+  reason: Accepted 2026-12-05
+- hash: sha256:93d9be46d23c5057
+  rule_id: P2
+  file: design/kami/assets/templates/equity-report-en.html
+  reason: Accepted 2026-12-05
+- hash: sha256:a2b52b10d7cf4aa1
+  rule_id: P2
+  file: design/kami/assets/templates/equity-report-ko.html
+  reason: Accepted 2026-12-05
+- hash: sha256:e4fb47c2ea6b3ea5
+  rule_id: P2
+  file: design/kami/assets/templates/equity-report.html
+  reason: Accepted 2026-12-05
+- hash: sha256:026da6247e9048f6
+  rule_id: P2
+  file: design/kami/assets/templates/landing-page-en.html
+  reason: Accepted 2026-12-05
+- hash: sha256:d6dfbd1aa07b2f3b
+  rule_id: P2
+  file: design/kami/assets/templates/landing-page-en.html
+  reason: Accepted 2026-12-05
+- hash: sha256:71bdf49503779a0a
+  rule_id: P2
+  file: design/kami/assets/templates/landing-page-en.html
+  reason: Accepted 2026-12-05
+- hash: sha256:934f85d2c729550e
+  rule_id: P2
+  file: design/kami/assets/templates/landing-page-en.html
+  reason: Accepted 2026-12-05
+- hash: sha256:1107163553447d99
+  rule_id: P2
+  file: design/kami/assets/templates/landing-page-en.html
+  reason: Accepted 2026-12-05
+- hash: sha256:f57e621d1ee1fce5
+  rule_id: P2
+  file: design/kami/assets/templates/landing-page-ko.html
+  reason: Accepted 2026-12-05
+- hash: sha256:f0a6bb33d5b4de1f
+  rule_id: P2
+  file: design/kami/assets/templates/landing-page-ko.html
+  reason: Accepted 2026-12-05
+- hash: sha256:ecfa52801954a1cb
+  rule_id: P2
+  file: design/kami/assets/templates/landing-page-ko.html
+  reason: Accepted 2026-12-05
+- hash: sha256:125f8d2c75c35548
+  rule_id: P2
+  file: design/kami/assets/templates/landing-page-ko.html
+  reason: Accepted 2026-12-05
+- hash: sha256:aebc7e3c1543bd25
+  rule_id: P2
+  file: design/kami/assets/templates/landing-page.html
+  reason: Accepted 2026-12-05
+- hash: sha256:8b7b3be09f64b6c0
+  rule_id: P2
+  file: design/kami/assets/templates/landing-page.html
+  reason: Accepted 2026-12-05
+- hash: sha256:0f97818c4877cd3f
+  rule_id: P2
+  file: design/kami/assets/templates/landing-page.html
+  reason: Accepted 2026-12-05
+- hash: sha256:d08d2a71a9c87188
+  rule_id: P2
+  file: design/kami/assets/templates/letter-en.html
+  reason: Accepted 2026-12-05
+- hash: sha256:9186fdbd6fcdd67f
+  rule_id: P2
+  file: design/kami/assets/templates/letter-ko.html
+  reason: Accepted 2026-12-05
+- hash: sha256:c293dbfbae2682b7
+  rule_id: P2
+  file: design/kami/assets/templates/letter-ko.html
+  reason: Accepted 2026-12-05
+- hash: sha256:8c31e0a2e9ecef15
+  rule_id: P2
+  file: design/kami/assets/templates/letter.html
+  reason: Accepted 2026-12-05
+- hash: sha256:0bafc17d636bb035
+  rule_id: P2
+  file: design/kami/assets/templates/letter.html
+  reason: Accepted 2026-12-05
+- hash: sha256:a6d5e9b956344925
+  rule_id: P2
+  file: design/kami/assets/templates/long-doc-en.html
+  reason: Accepted 2026-12-05
+- hash: sha256:d60710984e448785
+  rule_id: P2
+  file: design/kami/assets/templates/long-doc-en.html
+  reason: Accepted 2026-12-05
+- hash: sha256:b7ba7492721ef684
+  rule_id: P2
+  file: design/kami/assets/templates/long-doc-ko.html
+  reason: Accepted 2026-12-05
+- hash: sha256:ab2df8103d89f6f9
+  rule_id: P2
+  file: design/kami/assets/templates/long-doc.html
+  reason: Accepted 2026-12-05
+- hash: sha256:3d77ea4c4708500d
+  rule_id: P2
+  file: design/kami/assets/templates/long-doc.html
+  reason: Accepted 2026-12-05
+- hash: sha256:233fa1bc786baa5e
+  rule_id: P2
+  file: design/kami/assets/templates/marp/slides-marp-en.md
+  reason: Accepted 2026-12-05
+- hash: sha256:d642a4bcd32f7250
+  rule_id: P2
+  file: design/kami/assets/templates/one-pager-en.html
+  reason: Accepted 2026-12-05
+- hash: sha256:f221580771adfc7f
+  rule_id: P2
+  file: design/kami/assets/templates/one-pager-ko.html
+  reason: Accepted 2026-12-05
+- hash: sha256:e3a64a377674e799
+  rule_id: P2
+  file: design/kami/assets/templates/one-pager.html
+  reason: Accepted 2026-12-05
+- hash: sha256:68bdebaf80afd033
+  rule_id: P2
+  file: design/kami/assets/templates/portfolio-en.html
+  reason: Accepted 2026-12-05
+- hash: sha256:30f5d32344b2f6b6
+  rule_id: P2
+  file: design/kami/assets/templates/portfolio-ko.html
+  reason: Accepted 2026-12-05
+- hash: sha256:1a352ca5ffe1db72
+  rule_id: P2
+  file: design/kami/assets/templates/portfolio.html
+  reason: Accepted 2026-12-05
+- hash: sha256:d04ffdda0e7bf875
+  rule_id: P2
+  file: design/kami/assets/templates/resume-ko.html
+  reason: Accepted 2026-12-05
+- hash: sha256:84d48aa0fa5f4136
+  rule_id: P2
+  file: design/kami/assets/templates/slides-weasy-ko.html
+  reason: Accepted 2026-12-05
+- hash: sha256:a9cf167b198bbe8d
+  rule_id: P2
+  file: design/kami/assets/templates/social-cards-en.html
+  reason: Accepted 2026-12-05
+- hash: sha256:36815444ed5b97fb
+  rule_id: P2
+  file: design/kami/assets/templates/social-cards-en.html
+  reason: Accepted 2026-12-05
+- hash: sha256:55a12c2bfefa0795
+  rule_id: P2
+  file: design/kami/assets/templates/social-cards-ko.html
+  reason: Accepted 2026-12-05
+- hash: sha256:454d7c018a3d774c
+  rule_id: P2
+  file: design/kami/assets/templates/social-cards.html
+  reason: Accepted 2026-12-05
+- hash: sha256:0cc2b105ffbbbcf4
+  rule_id: P2
+  file: design/refactoring-ui/references/accessibility-depth.md
+  reason: Accepted 2026-12-05
+- hash: sha256:527b26be30ecfb51
+  rule_id: P2
+  file: engineering/clean-code/index.html
+  reason: Accepted 2026-12-05
+- hash: sha256:f206094d5b1e717b
+  rule_id: P3
+  file: engineering/dbos-golang/references/comm-messages.md
+  reason: Accepted 2026-12-05
+- hash: sha256:ee444e0fe565f8e7
+  rule_id: P3
+  file: engineering/dbos-python/references/comm-messages.md
+  reason: Accepted 2026-12-05
+- hash: sha256:9cc6869d6190c137
+  rule_id: P3
+  file: engineering/dbos-typescript/references/comm-messages.md
+  reason: Accepted 2026-12-05
+- hash: sha256:dae4c7fd71cf3a3f
+  rule_id: P2
+  file: engineering/source-driven-development/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:2efd12eac42df09d
+  rule_id: RA2
+  file: design/kami/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:fe659e1ce0cefab7
+  rule_id: RA1
+  file: engineering/code-simplification/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:fff73e02f318f082
+  rule_id: RA2
+  file: productivity/humanize-writing/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:7de99c0165cea1b7
+  rule_id: SSRF1
+  file: design/hallmark/references/brand-truth.md
+  reason: Accepted 2026-12-05
+- hash: sha256:189cc29bc559e815
+  rule_id: SSRF2
+  file: design/impeccable/scripts/live-browser.js
+  reason: Accepted 2026-12-05
+- hash: sha256:c26b24526b086644
+  rule_id: SSRF2
+  file: design/impeccable/scripts/live-browser.js
+  reason: Accepted 2026-12-05
+- hash: sha256:2544e03b31af733e
+  rule_id: SSRF2
+  file: design/impeccable/scripts/live-browser.js
+  reason: Accepted 2026-12-05
+- hash: sha256:abaa2bdca676f93d
+  rule_id: SSRF2
+  file: design/impeccable/scripts/live-browser.js
+  reason: Accepted 2026-12-05
+- hash: sha256:58619dd30a179df1
+  rule_id: SSRF2
+  file: design/impeccable/scripts/live-browser.js
+  reason: Accepted 2026-12-05
+- hash: sha256:64f960d5028898ec
+  rule_id: SSRF2
+  file: design/impeccable/scripts/live-browser.js
+  reason: Accepted 2026-12-05
+- hash: sha256:26d506442a21449d
+  rule_id: SSRF2
+  file: design/impeccable/scripts/live-browser.js
+  reason: Accepted 2026-12-05
+- hash: sha256:b9d67376a73f59fb
+  rule_id: SSRF2
+  file: design/impeccable/scripts/live-browser.js
+  reason: Accepted 2026-12-05
+- hash: sha256:532091525455bc29
+  rule_id: SSRF2
+  file: design/impeccable/scripts/live-browser.js
+  reason: Accepted 2026-12-05
+- hash: sha256:37e2122d5d84eeed
+  rule_id: SSRF2
+  file: design/impeccable/scripts/live-browser.js
+  reason: Accepted 2026-12-05
+- hash: sha256:e196e5feaa0807a5
+  rule_id: SSRF2
+  file: design/impeccable/scripts/live-browser.js
+  reason: Accepted 2026-12-05
+- hash: sha256:a1935f46535fa345
+  rule_id: SSRF2
+  file: design/impeccable/scripts/live-browser.js
+  reason: Accepted 2026-12-05
+- hash: sha256:36844cc9c852fa70
+  rule_id: SSRF2
+  file: design/impeccable/scripts/live-browser.js
+  reason: Accepted 2026-12-05
+- hash: sha256:eb1a2e1da0b3686f
+  rule_id: SSRF2
+  file: design/impeccable/scripts/live-browser.js
+  reason: Accepted 2026-12-05
+- hash: sha256:6721619c2b9b99c5
+  rule_id: SSRF1
+  file: engineering/security-and-hardening/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:7f989e9f40ae6fdf
+  rule_id: P6
+  file: design/hallmark/scripts/sloplint.mjs
+  reason: Accepted 2026-12-05
+- hash: sha256:d486651709e0d7ad
+  rule_id: P6
+  file: design/hallmark/scripts/sloplint.mjs
+  reason: Accepted 2026-12-05
+- hash: sha256:f85cb22ffad43666
+  rule_id: P6
+  file: design/hallmark/scripts/sloplint.mjs
+  reason: Accepted 2026-12-05
+- hash: sha256:f4cf31a12a714553
+  rule_id: P6
+  file: design/kami/scripts/html_visibility.py
+  reason: Accepted 2026-12-05
+- hash: sha256:24ee584f407e6323
+  rule_id: TM1
+  file: design/hallmark/scripts/photos.json
+  reason: Accepted 2026-12-05
+- hash: sha256:24ee584f407e6323
+  rule_id: TM1
+  file: design/hallmark/scripts/photos.json
+  reason: Accepted 2026-12-05
+- hash: sha256:24ee584f407e6323
+  rule_id: TM1
+  file: design/hallmark/scripts/photos.json
+  reason: Accepted 2026-12-05
+- hash: sha256:24ee584f407e6323
+  rule_id: TM1
+  file: design/hallmark/scripts/photos.json
+  reason: Accepted 2026-12-05
+- hash: sha256:24ee584f407e6323
+  rule_id: TM1
+  file: design/hallmark/scripts/photos.json
+  reason: Accepted 2026-12-05
+- hash: sha256:24ee584f407e6323
+  rule_id: TM1
+  file: design/hallmark/scripts/photos.json
+  reason: Accepted 2026-12-05
+- hash: sha256:24ee584f407e6323
+  rule_id: TM1
+  file: design/hallmark/scripts/photos.json
+  reason: Accepted 2026-12-05
+- hash: sha256:24ee584f407e6323
+  rule_id: TM1
+  file: design/hallmark/scripts/photos.json
+  reason: Accepted 2026-12-05
+- hash: sha256:24ee584f407e6323
+  rule_id: TM1
+  file: design/hallmark/scripts/photos.json
+  reason: Accepted 2026-12-05
+- hash: sha256:24ee584f407e6323
+  rule_id: TM1
+  file: design/hallmark/scripts/photos.json
+  reason: Accepted 2026-12-05
+- hash: sha256:24ee584f407e6323
+  rule_id: TM1
+  file: design/hallmark/scripts/photos.json
+  reason: Accepted 2026-12-05
+- hash: sha256:24ee584f407e6323
+  rule_id: TM1
+  file: design/hallmark/scripts/photos.json
+  reason: Accepted 2026-12-05
+- hash: sha256:24ee584f407e6323
+  rule_id: TM1
+  file: design/hallmark/scripts/photos.json
+  reason: Accepted 2026-12-05
+- hash: sha256:24ee584f407e6323
+  rule_id: TM1
+  file: design/hallmark/scripts/photos.json
+  reason: Accepted 2026-12-05
+- hash: sha256:24ee584f407e6323
+  rule_id: TM1
+  file: design/hallmark/scripts/photos.json
+  reason: Accepted 2026-12-05
+- hash: sha256:24ee584f407e6323
+  rule_id: TM1
+  file: design/hallmark/scripts/photos.json
+  reason: Accepted 2026-12-05
+- hash: sha256:24ee584f407e6323
+  rule_id: TM1
+  file: design/hallmark/scripts/photos.json
+  reason: Accepted 2026-12-05
+- hash: sha256:24ee584f407e6323
+  rule_id: TM1
+  file: design/hallmark/scripts/photos.json
+  reason: Accepted 2026-12-05
+- hash: sha256:24ee584f407e6323
+  rule_id: TM1
+  file: design/hallmark/scripts/photos.json
+  reason: Accepted 2026-12-05
+- hash: sha256:24ee584f407e6323
+  rule_id: TM1
+  file: design/hallmark/scripts/photos.json
+  reason: Accepted 2026-12-05
+- hash: sha256:7f7185c4f05076d8
+  rule_id: TM1
+  file: design/impeccable/scripts/impeccable
+  reason: Accepted 2026-12-05
+- hash: sha256:32f09a5d9d915af8
+  rule_id: TM1
+  file: design/impeccable/scripts/impeccable
+  reason: Accepted 2026-12-05
+- hash: sha256:a4cb4e364c2f7874
+  rule_id: TM1
+  file: design/impeccable/scripts/impeccable
+  reason: Accepted 2026-12-05
+- hash: sha256:c540cbfd62695552
+  rule_id: TM1
+  file: design/impeccable/scripts/live-browser.js
+  reason: Accepted 2026-12-05
+- hash: sha256:8856e249ba6cc406
+  rule_id: TM1
+  file: design/kami/scripts/check-update.sh
+  reason: Accepted 2026-12-05
+- hash: sha256:00c018ed2de0de78
+  rule_id: TM1
+  file: design/kami/scripts/ensure-fonts.sh
+  reason: Accepted 2026-12-05
+- hash: sha256:6021534598a0e243
+  rule_id: TM1
+  file: design/kami/scripts/ensure_mathjax.sh
+  reason: Accepted 2026-12-05
+- hash: sha256:6f8a0d5b2b147cf5
+  rule_id: TM1
+  file: design/kami/scripts/ensure_mathjax.sh
+  reason: Accepted 2026-12-05
+- hash: sha256:505ed9188cf4396c
+  rule_id: TM1
+  file: design/kami/scripts/ensure_mathjax.sh
+  reason: Accepted 2026-12-05
+- hash: sha256:7e027d1b72b5d1fd
+  rule_id: TM1
+  file: engineering/api-and-interface-design/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:9f650d8c32a98179
+  rule_id: TM1
+  file: engineering/dbos-java/references/client-setup.md
+  reason: Accepted 2026-12-05
+- hash: sha256:cee6d9b3624b0174
+  rule_id: YR1
+  file: engineering/browser-testing-with-devtools/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:b977add59c2202c5
+  rule_id: YR4
+  file: engineering/improve/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:0f372a111c8d4390
+  rule_id: YR4
+  file: engineering/security-and-hardening/SKILL.md
+  reason: Accepted 2026-12-05
+- hash: sha256:c0b8c598056a84a5
+  rule_id: YR4
+  file: product/made-to-stick/references/case-studies.md
+  reason: Accepted 2026-12-05

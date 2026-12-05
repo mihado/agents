@@ -5,273 +5,273 @@
       "source": "addyosmani/agent-skills",
       "srcPath": "skills/api-and-interface-design",
       "path": "skills/engineering/api-and-interface-design",
-      "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
-      "sha256": "ea74e4a37025ff30586b6af953f26543ce27eba2d63eed0e5106df459929d0fb"
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha256": "2f491739b19a34564af4497210f929c79e0d9b363aadc48d5d84a38f9f4f2d3c"
     },
     "browser-testing-with-devtools": {
       "source": "addyosmani/agent-skills",
       "srcPath": "skills/browser-testing-with-devtools",
       "path": "skills/engineering/browser-testing-with-devtools",
-      "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
-      "sha256": "73640726c8afa212289ca2fb1dfaa2f73eec968d717b1f78448a4fd74d717272"
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha256": "7307efffd21ed6d95702857f67cfc85847e193301c5c46df6888401ff374b7a3"
     },
     "ci-cd-and-automation": {
       "source": "addyosmani/agent-skills",
       "srcPath": "skills/ci-cd-and-automation",
       "path": "skills/engineering/ci-cd-and-automation",
-      "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
-      "sha256": "706d42c02e056cfd0509172fa294ecbdec8509aac9dc25862310800892709d9d"
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha256": "b223424a3ab3040dc3d051aac7c35894b957d0e48523fb60566b843ac08c4c30"
     },
     "code-review-and-quality": {
       "source": "addyosmani/agent-skills",
       "srcPath": "skills/code-review-and-quality",
       "path": "skills/engineering/code-review-and-quality",
-      "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
-      "sha256": "e60dfee4a81d66a1d8b766516ba4cf7e0d53afbf7d9f82f0054c389e8a2c0d81"
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha256": "95b343442950a44e5d095ddc398e9bb080f7de9c6814823e7b6498376603ec5c"
     },
     "code-simplification": {
       "source": "addyosmani/agent-skills",
       "srcPath": "skills/code-simplification",
       "path": "skills/engineering/code-simplification",
-      "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
-      "sha256": "a6d4aba8358a46634487e1c4b612cd021a41f3227fbe0b131270e2ebaaea8440"
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha256": "6593e19648ef76e0e726c25205acbd3c025dda92d477e59fb393061356847998"
     },
     "context-engineering": {
       "source": "addyosmani/agent-skills",
       "srcPath": "skills/context-engineering",
       "path": "skills/engineering/context-engineering",
-      "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
-      "sha256": "0ce9bdcfee0821e72dee2aa44e0599bc28487f36e2b7f2b6ef5c14699f490450"
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha256": "36df4c6e4d2ea6020940682768b55ba622f17c4068f181bb91b8d6d50321d931"
     },
     "debugging-and-error-recovery": {
       "source": "addyosmani/agent-skills",
       "srcPath": "skills/debugging-and-error-recovery",
       "path": "skills/engineering/debugging-and-error-recovery",
-      "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
-      "sha256": "e5a35bfd5bf778a35554fad2294af5321512c14e596883170c546d88f4fd0074"
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha256": "ad931434a05534c2adefe493a19aaa9557fe543e213e1e499e103ed6b3107e50"
     },
     "deprecation-and-migration": {
       "source": "addyosmani/agent-skills",
       "srcPath": "skills/deprecation-and-migration",
       "path": "skills/engineering/deprecation-and-migration",
-      "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
-      "sha256": "afdeb12863687806d0b72bf9ddba4bfc1aff759da233ef5b9aefa5241a895d4a"
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha256": "c1aca45b9698811743f313adb31ca82cb51b930fd942e216db75155b27152ff9"
     },
     "documentation-and-adrs": {
       "source": "addyosmani/agent-skills",
       "srcPath": "skills/documentation-and-adrs",
       "path": "skills/engineering/documentation-and-adrs",
-      "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
-      "sha256": "7e0166ce8935fa8a13c22b1c463d4f1a816c539077406eb4c03f9909b96b8545"
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha256": "8a51057787c4b9289394dce6393830a5b76566240548212a6a15b90c23924fb2"
     },
     "doubt-driven-development": {
       "source": "addyosmani/agent-skills",
       "srcPath": "skills/doubt-driven-development",
       "path": "skills/engineering/doubt-driven-development",
-      "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
-      "sha256": "939cf884cb25b7669e00fa92502b8bb5d9fabcddba050e96c691e380168c6c7f"
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha256": "099f5d1f108d69233b2a8f67708b31982306c8b012b84ff63340d33bc72f9a8f"
     },
     "frontend-ui-engineering": {
       "source": "addyosmani/agent-skills",
       "srcPath": "skills/frontend-ui-engineering",
       "path": "skills/engineering/frontend-ui-engineering",
-      "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
-      "sha256": "657534f12775d9a679bb15a07ed3b3f1fc6f49a0a5244e05fa0ac21ee30aecd9"
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha256": "68f4175243861d34bc4628bc7dac4c1ed4b31d2fa82f1b40a6bf6586519af910"
     },
     "git-workflow-and-versioning": {
       "source": "addyosmani/agent-skills",
       "srcPath": "skills/git-workflow-and-versioning",
       "path": "skills/engineering/git-workflow-and-versioning",
-      "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
-      "sha256": "ecb9743ef86c45d117033f78b64f71bfe631d5a8e8e7198b7ac083fd91af7062"
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha256": "735c0bbe514bdc8618a6814006a669be1ca31129290a32fb4eb8c3ffe76b9ff2"
     },
     "idea-refine": {
       "source": "addyosmani/agent-skills",
       "srcPath": "skills/idea-refine",
       "path": "skills/engineering/idea-refine",
-      "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
-      "sha256": "0000d1cd39fcee171728a1a0a234c3f9d7566c71d09e70b21d5f15cd468b9276"
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha256": "6f959bdd48b1455eb12306f3fe1c6850362ffa64bcfab31ae5633a93a0eaa0b2"
     },
     "incremental-implementation": {
       "source": "addyosmani/agent-skills",
       "srcPath": "skills/incremental-implementation",
       "path": "skills/engineering/incremental-implementation",
-      "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
-      "sha256": "037857b2d81c5e709cccafa850d8a394f3d6441407cd77bf9c18548847a9dab5"
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha256": "3b7c4af01601b570f34e042ab58c46b6f6cf6ac2597b81fac7dfbe5bb1f9efc1"
     },
     "interview-me": {
       "source": "addyosmani/agent-skills",
       "srcPath": "skills/interview-me",
       "path": "skills/engineering/interview-me",
-      "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
       "sha256": "6b64430690d76fac95e23ef7c3945222a0f2f37b81d3a2daaa389459684a0f7c"
     },
     "observability-and-instrumentation": {
       "source": "addyosmani/agent-skills",
       "srcPath": "skills/observability-and-instrumentation",
       "path": "skills/engineering/observability-and-instrumentation",
-      "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
-      "sha256": "3142826fae9514e544e9bc16508d2d5ee9f67d9cac62383c903949534b63411c"
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha256": "586a52e82242e65375ee730853efb78d6bfc0bedfab4d475d9b9ab5078695c14"
     },
     "performance-optimization": {
       "source": "addyosmani/agent-skills",
       "srcPath": "skills/performance-optimization",
       "path": "skills/engineering/performance-optimization",
-      "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
-      "sha256": "341feba20dc59f22df9ca539f7a7a07e9bdc5252060fc250fb93f31542fc6c5b"
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha256": "8ccb3e7e5c38dcda95f262fda15c8ae44b6ddd10d73c3e65c8d4196a8443d9ae"
     },
     "planning-and-task-breakdown": {
       "source": "addyosmani/agent-skills",
       "srcPath": "skills/planning-and-task-breakdown",
       "path": "skills/engineering/planning-and-task-breakdown",
-      "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
-      "sha256": "34768342dbf3b84e2440fc8dd11fed23f099c605fdfd7edf57317ec9159ce82d"
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha256": "ffd51120ccac6b70fa5cd431e4dd7a056fb3ff6cced74e44ffab9c972060974b"
     },
     "security-and-hardening": {
       "source": "addyosmani/agent-skills",
       "srcPath": "skills/security-and-hardening",
       "path": "skills/engineering/security-and-hardening",
-      "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
-      "sha256": "b8cd1febebf5d3d29952fb7e3d886227a90c5137ca1e4d8fe78858121aebd940"
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha256": "b41fd8d629e60acdf2ab9404143b088ccb02b3743a3d58311547f14e35e2f404"
     },
     "shipping-and-launch": {
       "source": "addyosmani/agent-skills",
       "srcPath": "skills/shipping-and-launch",
       "path": "skills/engineering/shipping-and-launch",
-      "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
-      "sha256": "a9a85dffc7ba61d32f2888655aeeb8280d5dbfac254fcc5e2cf3278651692343"
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha256": "441c99cacc34104fe47e98e27efc34fe38ab9a94043b2b8c7b5926ed35965b03"
     },
     "source-driven-development": {
       "source": "addyosmani/agent-skills",
       "srcPath": "skills/source-driven-development",
       "path": "skills/engineering/source-driven-development",
-      "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
-      "sha256": "fb7c9eaabb0e3254d0e945dbbd2dd766c0eb3ed96de8b76a6763d1a5968bee68"
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha256": "a1f1c703ee180ee1ac1c2c6cb8235e70e287f05b191ad90bb338182b094464e3"
     },
     "spec-driven-development": {
       "source": "addyosmani/agent-skills",
       "srcPath": "skills/spec-driven-development",
       "path": "skills/engineering/spec-driven-development",
-      "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
-      "sha256": "3dfd09ad332308113a5a400ce059ec2362fd4fca4db863a85e00644ba198f106"
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha256": "70a5aa76559c0db17f265bfa2f65d94fe7981c44918b654fab3fbb72c3cb04f8"
     },
     "test-driven-development": {
       "source": "addyosmani/agent-skills",
       "srcPath": "skills/test-driven-development",
       "path": "skills/engineering/test-driven-development",
-      "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
-      "sha256": "eddf28e11914b3309806d2f1c1e5fb794e636bb8747480d39ef0756ce9cda596"
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha256": "e9c5e7da4b582c2fb060d50294022911b8e76b80ecac43904befcadb3eb33e81"
     },
     "using-agent-skills": {
       "source": "addyosmani/agent-skills",
       "srcPath": "skills/using-agent-skills",
       "path": "skills/engineering/using-agent-skills",
-      "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
-      "sha256": "523a64a4b18bb74d76570339d91cd687f9a7be6f9826b9015e0a1f3d7b76dce2"
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha256": "7f8879a7ebbd4176158b9baae77d646934b86d4c804409a76b3a72ef73fbffac"
     },
     "clean-code": {
       "source": "cskwork/clean-code-skill",
       "srcPath": ".",
       "path": "skills/engineering/clean-code",
-      "commit": "8476ba6f4f6146095d653d9ee09c53fe970f599e",
+      "commit": "acd750b18894b4bd03a0c929c2198336fce638d2",
       "sha256": "4fab1c097c2afe9f189df6d2358c301c808aee200ab4e5bddf3f8fad5c1fa0b9"
     },
     "thermo-nuclear-code-quality-review": {
       "source": "cursor/plugins",
       "srcPath": "thermos/skills/thermo-nuclear-code-quality-review",
       "path": "skills/engineering/thermo-nuclear-code-quality-review",
-      "commit": "190d28736eff128ec94f502a22c7fe0c4b56cd37",
+      "commit": "a0ddd1a6e4d568ff68fd6a7c3612192808f19c8e",
       "sha256": "1bb59994582195f4e209546efe5f9fc5d05d6f19c91d5b18048d0f2186a4fbd2"
     },
     "thermo-nuclear-review": {
       "source": "cursor/plugins",
       "srcPath": "thermos/skills/thermo-nuclear-review",
       "path": "skills/engineering/thermo-nuclear-review",
-      "commit": "190d28736eff128ec94f502a22c7fe0c4b56cd37",
+      "commit": "a0ddd1a6e4d568ff68fd6a7c3612192808f19c8e",
       "sha256": "a859fab03b5adb8b673e852e8ad63b3f8648dcd239fbead8eca530c800c81ec4"
     },
     "thermos": {
       "source": "cursor/plugins",
       "srcPath": "thermos/skills/thermos",
       "path": "skills/engineering/thermos",
-      "commit": "190d28736eff128ec94f502a22c7fe0c4b56cd37",
+      "commit": "a0ddd1a6e4d568ff68fd6a7c3612192808f19c8e",
       "sha256": "9cf3a0718e5996d63cae0b5c47fe8f5b18533003ebe8eea6f3c7b3ca34dcda15"
     },
     "dbos-golang": {
       "source": "dbos-inc/agent-skills",
       "srcPath": "skills/dbos-golang",
       "path": "skills/engineering/dbos-golang",
-      "commit": "7fd8aef0dd79e427d7092e263182e1aa253d8ff0",
-      "sha256": "9c6b3ad81bef508b501db3c50ecaba565e15fa14c6084d22f40f500ace14218a"
+      "commit": "8900b6d79f4d410f93d882334c2cb63d9c4f911d",
+      "sha256": "49ad3c9cb2becc333867af2f55d2ccd1201d9951d23fb66de06e5b73e4735fc2"
     },
     "dbos-java": {
       "source": "dbos-inc/agent-skills",
       "srcPath": "skills/dbos-java",
       "path": "skills/engineering/dbos-java",
-      "commit": "7fd8aef0dd79e427d7092e263182e1aa253d8ff0",
-      "sha256": "261989633a45217cb3bc3295524b2b86b579817e4d009a3485506c0796bc8e66"
+      "commit": "8900b6d79f4d410f93d882334c2cb63d9c4f911d",
+      "sha256": "cdbc3b6201fb33d6edf1db8d89d576a29cc0bc7714083966b8b83f8a58aa3019"
     },
     "dbos-python": {
       "source": "dbos-inc/agent-skills",
       "srcPath": "skills/dbos-python",
       "path": "skills/engineering/dbos-python",
-      "commit": "7fd8aef0dd79e427d7092e263182e1aa253d8ff0",
-      "sha256": "19964376807cdda5faa1f2d7f354bc827627b89c02db058ccd0a9b821b40cb70"
+      "commit": "8900b6d79f4d410f93d882334c2cb63d9c4f911d",
+      "sha256": "2a809a6dc8ff79b07acd6d165dc38ca0a764b9f0c6602c517468c7676b2b7982"
     },
     "dbos-typescript": {
       "source": "dbos-inc/agent-skills",
       "srcPath": "skills/dbos-typescript",
       "path": "skills/engineering/dbos-typescript",
-      "commit": "7fd8aef0dd79e427d7092e263182e1aa253d8ff0",
-      "sha256": "f5bdbec9d2e5ea6090de51249a6afac9ea8cee6ba441058f0827b7f7c6e71253"
+      "commit": "8900b6d79f4d410f93d882334c2cb63d9c4f911d",
+      "sha256": "daf73194bd9a01fe8175ca4904ba9d9111557dc553725303c34c97bfe2a02238"
     },
     "ponytail": {
       "source": "dietrichgebert/ponytail",
       "srcPath": "skills/ponytail",
       "path": "skills/engineering/ponytail",
-      "commit": "09c434ab73ca43761c5d8b0c5d341926c2fba710",
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
       "sha256": "b40d655883ea462755ae12373b59833fce20ba256bc06b0bc4e08dc59ba2ca5d"
     },
     "ponytail-audit": {
       "source": "dietrichgebert/ponytail",
       "srcPath": "skills/ponytail-audit",
       "path": "skills/engineering/ponytail-audit",
-      "commit": "09c434ab73ca43761c5d8b0c5d341926c2fba710",
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
       "sha256": "e06adf4f4ee04dc135b8ff0ce9f168590c0540c69c02fc76400b6ad3bb11f10e"
     },
     "ponytail-debt": {
       "source": "dietrichgebert/ponytail",
       "srcPath": "skills/ponytail-debt",
       "path": "skills/engineering/ponytail-debt",
-      "commit": "09c434ab73ca43761c5d8b0c5d341926c2fba710",
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
       "sha256": "576b8ad55b041a9b87e50719534a7148e68752ca02ceec4b1afdf364bf142aa4"
     },
     "ponytail-gain": {
       "source": "dietrichgebert/ponytail",
       "srcPath": "skills/ponytail-gain",
       "path": "skills/engineering/ponytail-gain",
-      "commit": "09c434ab73ca43761c5d8b0c5d341926c2fba710",
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
       "sha256": "9b28a69ecb63598424d7176e347d2e8d374ec4c1e5ba22665a310e75444a1af4"
     },
     "ponytail-help": {
       "source": "dietrichgebert/ponytail",
       "srcPath": "skills/ponytail-help",
       "path": "skills/engineering/ponytail-help",
-      "commit": "09c434ab73ca43761c5d8b0c5d341926c2fba710",
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
       "sha256": "249f52da4d11b7d3184ed8c6025bf85d6667262009ca6738b7806b6df345b8b9"
     },
     "ponytail-review": {
       "source": "dietrichgebert/ponytail",
       "srcPath": "skills/ponytail-review",
       "path": "skills/engineering/ponytail-review",
-      "commit": "09c434ab73ca43761c5d8b0c5d341926c2fba710",
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
       "sha256": "0a56beb5b3b9b89b363ce5d0a9ae5263cd431a6ecc9b3f57d7e795a889d626fd"
     },
     "show-me": {
       "source": "humanlayer/skills",
       "srcPath": "plugins/show-me/skills/show-me",
       "path": "skills/productivity/show-me",
-      "commit": "653b6411c1f70c275a18e37673b042ff99f67ceb",
+      "commit": "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329",
       "sha256": "ca28e76c6560586b69d2225f8e6fd57aa4969259a6e77488f860fbba7ad451f6"
     },
     "humanize-writing": {
@@ -285,112 +285,119 @@
       "source": "mattpocock/skills",
       "srcPath": "skills/engineering/codebase-design",
       "path": "skills/engineering/codebase-design",
-      "commit": "5beb35b040e3de97e54fa9e386d7e42d15c295c2",
-      "sha256": "e91e18258598832efe27af7e3c423ab262c6f8b8ecb6262d8fbb80d626ef0e19"
+      "commit": "72188b29f453b07d5759c56e303e1542cb1cea92",
+      "sha256": "61f4936a45f334e894fe4c7e9b1bbaf509c1b451c2f8bddf91e563ac6ae82422"
     },
     "domain-modeling": {
       "source": "mattpocock/skills",
       "srcPath": "skills/engineering/domain-modeling",
       "path": "skills/engineering/domain-modeling",
-      "commit": "5beb35b040e3de97e54fa9e386d7e42d15c295c2",
-      "sha256": "18a9314d338b8135e4108d1d31d2fd57ad289cf8bf31d2acd6a6f3053ac22a38"
+      "commit": "72188b29f453b07d5759c56e303e1542cb1cea92",
+      "sha256": "fd1f1e289ba7222efab2ba0ca75929021acc3fa403e81921bf3a0e97c436a6b8"
     },
     "handoff": {
       "source": "mattpocock/skills",
       "srcPath": "skills/productivity/handoff",
       "path": "skills/productivity/handoff",
-      "commit": "5beb35b040e3de97e54fa9e386d7e42d15c295c2",
+      "commit": "72188b29f453b07d5759c56e303e1542cb1cea92",
       "sha256": "77c2607c751b7c522e0208ab113ba4949f8267610d6061323c7ccd3ace21d7da"
     },
     "improve-codebase-architecture": {
       "source": "mattpocock/skills",
       "srcPath": "skills/engineering/improve-codebase-architecture",
       "path": "skills/engineering/improve-codebase-architecture",
-      "commit": "5beb35b040e3de97e54fa9e386d7e42d15c295c2",
-      "sha256": "21e81aed6d25a2b16ad0e6b9ec65b398145a110d11fd76951263d13372822e9d"
+      "commit": "72188b29f453b07d5759c56e303e1542cb1cea92",
+      "sha256": "1e7601a0182ba3c0d3c3f90dfbb8e628ef31d072e678af39e4da22e1e76f1343"
     },
     "prototype": {
       "source": "mattpocock/skills",
       "srcPath": "skills/engineering/prototype",
       "path": "skills/engineering/prototype",
-      "commit": "5beb35b040e3de97e54fa9e386d7e42d15c295c2",
-      "sha256": "c4efd5e0f1c302b6225be83e8e42abdb05e13fde900484e4e2240e90b4e83eb6"
+      "commit": "72188b29f453b07d5759c56e303e1542cb1cea92",
+      "sha256": "8ce8c3f363292b5dc45b03c5e9a2ae17ff63979e49998eecc755d3d7998f1ce2"
     },
     "teach": {
       "source": "mattpocock/skills",
       "srcPath": "skills/productivity/teach",
       "path": "skills/productivity/teach",
-      "commit": "5beb35b040e3de97e54fa9e386d7e42d15c295c2",
+      "commit": "72188b29f453b07d5759c56e303e1542cb1cea92",
       "sha256": "9aaf696786348313963552e446415c67fdd8129276b61f02be6dcedb208cd381"
     },
     "wayfinder": {
       "source": "mattpocock/skills",
       "srcPath": "skills/engineering/wayfinder",
       "path": "skills/engineering/wayfinder",
-      "commit": "5beb35b040e3de97e54fa9e386d7e42d15c295c2",
-      "sha256": "4f71c4310d6ffaaa7db7df1ec416be6cdb5c06fc3a58751f4310901f9aacf945"
+      "commit": "72188b29f453b07d5759c56e303e1542cb1cea92",
+      "sha256": "7b8061b94727dc9bee27c754fc694ce3a704ad0d970bc61f7ad7d7d3df5273cb"
     },
     "writing-for-agents": {
       "source": "mattpocock/skills",
       "srcPath": "skills/productivity/writing-for-agents",
       "path": "skills/productivity/writing-for-agents",
-      "commit": "5beb35b040e3de97e54fa9e386d7e42d15c295c2",
+      "commit": "72188b29f453b07d5759c56e303e1542cb1cea92",
       "sha256": "dc53f07d1f662137317789b9b5d74cfcc26dbcfc15038a7faf676c844d8638e8"
     },
     "hallmark": {
       "source": "nutlope/hallmark",
       "srcPath": "skills/hallmark",
       "path": "skills/design/hallmark",
-      "commit": "13ac0ec7e148655948100b6396439e481361d690",
-      "sha256": "5264dfd5bc851ae711b98121b992de514efab5c140856ffa0e4d9c3414a2ab85"
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "sha256": "8b04437dcbf40dd457fca3109f3cfb453d1aee0d668867607053501b560d5d86"
     },
     "impeccable": {
       "source": "pbakaus/impeccable",
       "srcPath": ".agents/skills/impeccable",
       "path": "skills/design/impeccable",
-      "commit": "dad8dbb3aac21ad1fa236c110315ef4abece23e8",
-      "sha256": "73f2db805c23ced5a0fbf7aab3860ce5465661215f6bd2a7eaacdd61122c2460"
+      "commit": "fd00b34ef636a3b69b82e500b18370664dc9274e",
+      "sha256": "2ac9550e4bc3eac1fee48dcba76b79751ef15756ad622ce1445034942fa0ebc5"
+    },
+    "work-humanizer": {
+      "source": "phuryn/work-humanizer",
+      "srcPath": "skills/work-humanizer",
+      "path": "skills/productivity/work-humanizer",
+      "commit": "0a9065791d021f3dda695f3887cb2ae4c0eacbcf",
+      "sha256": "c18a61de249688ad719bcac9d04e89f06357ae86882c69a459614a03a3b09bf5"
     },
     "design-artifact": {
       "source": "plannotator/effective-html",
       "srcPath": "skills/design-artifact",
       "path": "skills/design/design-artifact",
-      "commit": "975b047f6da6874e176db54f048c0c31c30e9f65",
+      "commit": "5ce160a3e76dc1c0f9301f8a1903704ec607636a",
       "sha256": "37f875d1f44d4d5ebc44478023e2d201b199682561243ba65c267b6ad22caa01"
     },
     "html": {
       "source": "plannotator/effective-html",
       "srcPath": "skills/html",
       "path": "skills/design/html",
-      "commit": "975b047f6da6874e176db54f048c0c31c30e9f65",
+      "commit": "5ce160a3e76dc1c0f9301f8a1903704ec607636a",
       "sha256": "10f2d3bfd9c6f5ef396942acbba0c94f9dd12b4d3317cc53c01376b96a4df580"
     },
     "html-diagram": {
       "source": "plannotator/effective-html",
       "srcPath": "skills/html-diagram",
       "path": "skills/design/html-diagram",
-      "commit": "975b047f6da6874e176db54f048c0c31c30e9f65",
+      "commit": "5ce160a3e76dc1c0f9301f8a1903704ec607636a",
       "sha256": "3d60fe9efdb80c2e11c7c3a8ea137d18b7e153e2f9b85108a11b15520bb8e9cc"
     },
     "html-plan": {
       "source": "plannotator/effective-html",
       "srcPath": "skills/html-plan",
       "path": "skills/design/html-plan",
-      "commit": "975b047f6da6874e176db54f048c0c31c30e9f65",
+      "commit": "5ce160a3e76dc1c0f9301f8a1903704ec607636a",
       "sha256": "255449ca6632eee8da2c28882054ffe85f8ff0e17d22570adfb31556d77afc68"
     },
     "html-prototype": {
       "source": "plannotator/effective-html",
       "srcPath": "skills/html-prototype",
       "path": "skills/design/html-prototype",
-      "commit": "975b047f6da6874e176db54f048c0c31c30e9f65",
+      "commit": "5ce160a3e76dc1c0f9301f8a1903704ec607636a",
       "sha256": "9766c5dd565fcdb539ee13f3007c24eec68fa64950f192bd7b3d28f01335fa32"
     },
     "html-wireframe": {
       "source": "plannotator/effective-html",
       "srcPath": "skills/html-wireframe",
       "path": "skills/design/html-wireframe",
-      "commit": "975b047f6da6874e176db54f048c0c31c30e9f65",
+      "commit": "5ce160a3e76dc1c0f9301f8a1903704ec607636a",
       "sha256": "858636e71b82631e576c5aef86594ff2b761bde9903c55f6a477b471c90c93a0"
     },
     "improve": {
@@ -404,176 +411,169 @@
       "source": "tw93/kami",
       "srcPath": "plugins/kami/skills/kami",
       "path": "skills/design/kami",
-      "commit": "6b399e93a5dfce0eaa7e3aabcc04cc260f01b8f6",
-      "sha256": "1ab9190d41ec549469d7cf45f2af9acb9cd33d047c4058cc7e03b0fb8ed2f22a"
+      "commit": "4cd618e2462ea93d7b79d3f47259357ced269105",
+      "sha256": "e9057cc4473102e10a22977e76818cae0dc608febaf4a5cb6606f08b7f8090c6"
     },
     "typesafe-ai": {
       "source": "typesafe-ai/skills",
       "srcPath": "skills/typesafe-ai",
       "path": "skills/engineering/typesafe-ai",
-      "commit": "65a39f393687675ce170e6094757de20370365b9",
-      "sha256": "07d76735eed4b7e88e1d32c592ae6642f165bb9c004f337f3f90edc70ac7fbb9"
+      "commit": "302eea662c54bca6730873fe245bec1d69ebc23d",
+      "sha256": "cda787c5ac4388581f2e9857f05b341de2413427da2efa5e61779a55344c6172"
     },
     "weaviate": {
       "source": "weaviate/agent-skills",
       "srcPath": "skills/weaviate",
       "path": "skills/engineering/weaviate",
-      "commit": "b19751cb6aab9365fcd643974cfc1ae895fe92a8",
-      "sha256": "b1ee40a230b1719e226e0993d5f104acf7ce9c2cbe935738afb9565dec4a9d85"
+      "commit": "469d94e85d5df8e8dfdcafe6ec3a896b0debe8e1",
+      "sha256": "c593a1fed58bfec2a3a0d1868029b5824934d2c79b7f8c7f4748e5aa54324c9d"
     },
     "weaviate-cookbooks": {
       "source": "weaviate/agent-skills",
       "srcPath": "skills/weaviate-cookbooks",
       "path": "skills/engineering/weaviate-cookbooks",
-      "commit": "b19751cb6aab9365fcd643974cfc1ae895fe92a8",
-      "sha256": "a7be7ac691aa92d02de8a54ebd89d9f08ac6b2354be736e85fa49db3b3fb18db"
+      "commit": "469d94e85d5df8e8dfdcafe6ec3a896b0debe8e1",
+      "sha256": "8344f0695f3f71bc29f8469222abcf7ac23abfea14103d4880eaceb957d2875b"
     },
     "design-everyday-things": {
       "source": "wondelai/skills",
       "srcPath": "design-everyday-things",
       "path": "skills/design/design-everyday-things",
-      "commit": "c172996495bed0fcd26896a9416b2093fd7073f0",
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
       "sha256": "76353a5607c1dd074beabc312e2addc22c621f8d6aa14655f713d5e67d6310e8"
     },
     "good-strategy-bad-strategy": {
       "source": "wondelai/skills",
       "srcPath": "good-strategy-bad-strategy",
       "path": "skills/product/good-strategy-bad-strategy",
-      "commit": "c172996495bed0fcd26896a9416b2093fd7073f0",
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
       "sha256": "929bd4091e63246afe8222460c57b5ee21d014d9a1dc8ecb060536cc8f8c771d"
     },
     "high-output-management": {
       "source": "wondelai/skills",
       "srcPath": "high-output-management",
       "path": "skills/business/high-output-management",
-      "commit": "c172996495bed0fcd26896a9416b2093fd7073f0",
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
       "sha256": "105e532334889e60e2e6b6dd19a981b52375707b3933a5f259aa40479928801d"
     },
     "hooked-ux": {
       "source": "wondelai/skills",
       "srcPath": "hooked-ux",
       "path": "skills/design/hooked-ux",
-      "commit": "c172996495bed0fcd26896a9416b2093fd7073f0",
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
       "sha256": "10a73e23d272188a03141e772b8ad1acb2de468e53668e35c2c011241209938a"
     },
     "improve-retention": {
       "source": "wondelai/skills",
       "srcPath": "improve-retention",
       "path": "skills/design/improve-retention",
-      "commit": "c172996495bed0fcd26896a9416b2093fd7073f0",
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
       "sha256": "97cf679a17818d05c80a858d846ac7f2dbc38a628716f1cc2a5fbcb31c8a33f7"
     },
     "ios-hig-design": {
       "source": "wondelai/skills",
       "srcPath": "ios-hig-design",
       "path": "skills/design/ios-hig-design",
-      "commit": "c172996495bed0fcd26896a9416b2093fd7073f0",
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
       "sha256": "5e9078f3a80caafab39ff25a928ca542fd49ccb6befafdd55241e4ac3630a6d6"
     },
     "jobs-to-be-done": {
       "source": "wondelai/skills",
       "srcPath": "jobs-to-be-done",
       "path": "skills/product/jobs-to-be-done",
-      "commit": "c172996495bed0fcd26896a9416b2093fd7073f0",
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
       "sha256": "8251927118fb3f6ee57b91e5007d4845892c485776c02032fa44c2fa7b702cda"
     },
     "lean-analytics": {
       "source": "wondelai/skills",
       "srcPath": "lean-analytics",
       "path": "skills/product/lean-analytics",
-      "commit": "c172996495bed0fcd26896a9416b2093fd7073f0",
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
       "sha256": "0fd6efa7c01ab59921ebca227b55d5042cf6aa40469da4b5c549abaab1654b42"
     },
     "made-to-stick": {
       "source": "wondelai/skills",
       "srcPath": "made-to-stick",
       "path": "skills/product/made-to-stick",
-      "commit": "c172996495bed0fcd26896a9416b2093fd7073f0",
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
       "sha256": "f12e7034db98bc5acf87a686c74b4c336bd38e23776fc0730ec3bd7c9d5037b5"
     },
     "microinteractions": {
       "source": "wondelai/skills",
       "srcPath": "microinteractions",
       "path": "skills/design/microinteractions",
-      "commit": "c172996495bed0fcd26896a9416b2093fd7073f0",
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
       "sha256": "8e4c2df0fb06482431811c105078f6aa7f5b7c81058aa32f75c0380bd7a13d6b"
     },
     "mom-test": {
       "source": "wondelai/skills",
       "srcPath": "mom-test",
       "path": "skills/product/mom-test",
-      "commit": "c172996495bed0fcd26896a9416b2093fd7073f0",
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
       "sha256": "128567342db05333a35444688680e7646015ad27d911505da76f84b423021878"
     },
     "monetizing-innovation": {
       "source": "wondelai/skills",
       "srcPath": "monetizing-innovation",
       "path": "skills/product/monetizing-innovation",
-      "commit": "c172996495bed0fcd26896a9416b2093fd7073f0",
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
       "sha256": "5395e3cf4d19c40094a708e969368709c25108cd010093614a72f7ca40b0dba6"
     },
     "negotiation": {
       "source": "wondelai/skills",
       "srcPath": "negotiation",
       "path": "skills/business/negotiation",
-      "commit": "c172996495bed0fcd26896a9416b2093fd7073f0",
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
       "sha256": "2e6987f9c22cb0c4c1cb8c9c46c2ca1f97486fb8999aff18ea30339e34df2afd"
     },
     "obviously-awesome": {
       "source": "wondelai/skills",
       "srcPath": "obviously-awesome",
       "path": "skills/product/obviously-awesome",
-      "commit": "c172996495bed0fcd26896a9416b2093fd7073f0",
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
       "sha256": "2b3075b265cbb7afbd853d71bca7c2847970e83ea9029d744aa91f94deefda76"
     },
     "refactoring-ui": {
       "source": "wondelai/skills",
       "srcPath": "refactoring-ui",
       "path": "skills/design/refactoring-ui",
-      "commit": "c172996495bed0fcd26896a9416b2093fd7073f0",
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
       "sha256": "c99406a0cd69bf192d2b9372b6926581c0d712bfda033deb82b33b755d5a11b3"
     },
     "storybrand-messaging": {
       "source": "wondelai/skills",
       "srcPath": "storybrand-messaging",
       "path": "skills/product/storybrand-messaging",
-      "commit": "c172996495bed0fcd26896a9416b2093fd7073f0",
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
       "sha256": "55ea929c91643c060826a935bfa17c4fecd72638d9bf8e5ad79124379d4cded8"
     },
     "team-topologies": {
       "source": "wondelai/skills",
       "srcPath": "team-topologies",
       "path": "skills/business/team-topologies",
-      "commit": "c172996495bed0fcd26896a9416b2093fd7073f0",
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
       "sha256": "66d5bc07a967b01766c701e7e9e5f84a78621b39bf4a0453cc7fda5638b46772"
     },
     "traction-eos": {
       "source": "wondelai/skills",
       "srcPath": "traction-eos",
       "path": "skills/business/traction-eos",
-      "commit": "c172996495bed0fcd26896a9416b2093fd7073f0",
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
       "sha256": "d34d8c77b9273446009bb68845fa1995db935d6c7864adf90c678f9ab4e911b9"
     },
     "ux-heuristics": {
       "source": "wondelai/skills",
       "srcPath": "ux-heuristics",
       "path": "skills/design/ux-heuristics",
-      "commit": "c172996495bed0fcd26896a9416b2093fd7073f0",
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
       "sha256": "fd1006335bbce898cf6a2635a3b5e252d134148cc113b63b283aab1ce4a1919e"
     },
     "web-typography": {
       "source": "wondelai/skills",
       "srcPath": "web-typography",
       "path": "skills/design/web-typography",
-      "commit": "c172996495bed0fcd26896a9416b2093fd7073f0",
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
       "sha256": "fb3e11b66d736abed5d8561ac5a1731034973ef7bf922da83689ec53761894f7"
-    },
-    "work-humanizer": {
-      "source": "phuryn/work-humanizer",
-      "srcPath": "skills/work-humanizer",
-      "path": "skills/productivity/work-humanizer",
-      "commit": "0a9065791d021f3dda695f3887cb2ae4c0eacbcf",
-      "sha256": "c18a61de249688ad719bcac9d04e89f06357ae86882c69a459614a03a3b09bf5"
     }
   },
   "sources": {

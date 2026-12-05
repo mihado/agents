@@ -2,6 +2,8 @@
 
 Import one or more CSV, JSON, JSONL, or PDF files into a Weaviate collection with automatic type conversion and column mapping. Multiple files of the same format can be passed in a single invocation — all objects are appended to the same collection. PDF files are converted page-by-page to base64-encoded JPEG images; the collection is created automatically on first import and reused on subsequent runs.
 
+Imports use server-side batching and require Weaviate 1.36 or later.
+
 ## Usage
 
 ```bash
@@ -11,7 +13,7 @@ uv run SKILL_DIR/scripts/import.py "data.csv" --collection "CollectionName" [--m
 # Multiple files of the same format
 uv run SKILL_DIR/scripts/import.py a.csv b.csv c.csv --collection "CollectionName"
 
-# PDF — collection is created automatically on first run; appended to on subsequent runs; a first run that has to create the collection is refused on a free-tier cluster
+# PDF — collection is created automatically on first run; appended to on subsequent runs; a first run that has to create the collection is refused on a free-tier database
 uv run SKILL_DIR/scripts/import.py "document.pdf" --collection "CollectionName" [--image-field "doc_page"] [--batch-size 100] [--json]
 
 # Multiple PDFs into the same collection
@@ -26,7 +28,7 @@ uv run SKILL_DIR/scripts/import.py page1.pdf page2.pdf page3.pdf --collection "P
 | `--collection` | `-c` | Yes | — | Target collection name (must already exist for CSV/JSON/JSONL; created automatically for PDF if absent, otherwise appended to) |
 | `--mapping` | `-m` | No | — | JSON object mapping file columns/keys to collection properties (CSV/JSON/JSONL only) |
 | `--tenant` | `-t` | No | — | Tenant name for multi-tenant collections (required if collection has multi-tenancy enabled) |
-| `--batch-size` | `-b` | No | `100` | Number of objects per batch |
+| `--batch-size` | `-b` | No | `100` | Report progress every N objects; the server controls batching |
 | `--image-field` | `-i` | No | `doc_page` | BLOB property name to store base64 page images (PDF imports only) |
 | `--skip-fields` | — | No | — | Comma-separated field names to exclude from import (e.g. `vector`) |
 | `--json` | — | No | `false` | Output in JSON format |
@@ -58,7 +60,7 @@ uv run SKILL_DIR/scripts/import.py page1.pdf page2.pdf page3.pdf --collection "P
   - `doc_page` (or `--image-field` value): base64-encoded JPEG image of the page
   - `page_number`: 1-indexed page number (int)
   - `file_name`: PDF filename without extension (text)
-- The collection is **created automatically** with `multi2vec_weaviate` (`ModernVBERT/colmodernvbert` + MUVERA encoding) if it does not already exist. If the collection already exists, pages are appended to it — allowing multiple PDFs to be loaded into the same collection across multiple runs. A PDF import that has to create its collection is refused on a free-tier cluster; see [Free-Tier Clusters](../SKILL.md#free-tier-clusters).
+- The collection is **created automatically** with `multi2vec_weaviate` (`ModernVBERT/colmodernvbert` + MUVERA encoding) if it does not already exist. If the collection already exists, pages are appended to it — allowing multiple PDFs to be loaded into the same collection across multiple runs. A PDF import that has to create its collection is refused on a free-tier database; see [Free-Tier Databases](../SKILL.md#free-tier-databases).
 - Requires `poppler` to be installed on the system (for Mac, simply run `brew install poppler`)
 
 ## Type Conversion
@@ -128,7 +130,7 @@ Import to multi-tenant collection:
 uv run SKILL_DIR/scripts/import.py data.jsonl --collection "Workspace" --tenant "tenant1"
 ```
 
-Import JSON with custom batch size:
+Import JSON and report progress every 500 objects:
 
 ```bash
 uv run SKILL_DIR/scripts/import.py products.json --collection "Products" --batch-size 500
