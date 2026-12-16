@@ -17,7 +17,7 @@ Status: loose thinking, not a decision. Collected while building a UI rebuild wi
 
 Conventions that fit this:
 - **Peek in a new Herdr tab, not a split.** Splitting the conductor's pane shrinks the main view. A tab in `main` labelled `peek: <name>`, running `opencode -s <id>` in the session's directory, leaves the layout alone; close it when done.
-- **Talk to a visible agent through Herdr.** When an agent already runs in a Herdr tab, use `herdr agent prompt <target> --wait`, so the message lands in the session the human can see. `opencode run --session` starts a second, headless process on the same session, which the open TUI may not show and which can interleave with the human's typing. `herdr agent list` also maps each tab to its OpenCode session id and directory, so nothing has to be guessed from titles.
+- **The session is the primitive.** Talk to another agent with `opencode run --session <id> "<message>"` from its project directory. It works whether or not a TUI is open on that session, and an open TUI shows the message arriving and the work happening. Herdr and Rex are optional views over sessions, not a dependency: never assume either is present. When Herdr is there, `herdr agent list` is a handy way to map tabs to session ids and directories.
 - **Servers in `side`.** A `servers` tab in the left session, one pane per long-running server, labelled.
 
 ## What hurts
