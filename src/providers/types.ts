@@ -27,8 +27,11 @@ export interface ProviderManifestEntry {
   options?: Record<string, unknown>;
 }
 
+// An OpenCode plugin: a package spec, or a package with options.
+export type PluginEntry = string | { package: string; options?: Record<string, unknown> };
+
 export interface ProviderManifest {
-  plugins?: string[];
+  plugins?: PluginEntry[];
   provider: Record<string, ProviderManifestEntry>;
   permission?: Record<string, unknown>;
   websearch?: { provider: string } | false;

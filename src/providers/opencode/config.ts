@@ -215,8 +215,8 @@ function validateProviderManifest(manifest: ProviderManifest): void {
   if (!isObject(manifest.provider)) {
     fail("providers.json must contain a provider object (possibly empty)");
   }
-  if (manifest.plugins !== undefined && (!Array.isArray(manifest.plugins) || !manifest.plugins.every((plugin) => typeof plugin === "string" && plugin))) {
-    fail("providers.json plugins must be an array of non-empty strings");
+  if (manifest.plugins !== undefined && (!Array.isArray(manifest.plugins) || !manifest.plugins.every(isPluginEntry))) {
+    fail("providers.json plugins must be an array of non-empty strings or { package, options? } objects");
   }
   if (manifest.permission !== undefined && !isObject(manifest.permission)) {
     fail("providers.json permission must be an object");
@@ -309,17 +309,19 @@ export function checkProviders(root: string): boolean {
     }
   }
 
-  const expectedPluginsV2 = manifest.plugins ?? [];
-  const configuredPluginsV2 = Array.isArray(config.plugins) ? config.plugins : [];
+  const expectedPluginsV2: unknown[] = manifest.plugins ?? [];
+  const configuredPluginsV2: unknown[] = Array.isArray(config.plugins) ? config.plugins : [];
+  const expectedKeys = expectedPluginsV2.map(pluginKey);
+  const configuredKeys = configuredPluginsV2.map(pluginKey);
   for (const plugin of expectedPluginsV2) {
-    if (!configuredPluginsV2.includes(plugin)) {
-      console.error(`FAIL  plugins ${plugin} not configured`);
+    if (!configuredKeys.includes(pluginKey(plugin))) {
+      console.error(`FAIL  plugins ${pluginLabel(plugin)} not configured`);
       failures++;
     }
   }
   for (const plugin of configuredPluginsV2) {
-    if (!expectedPluginsV2.includes(plugin)) {
-      console.error(`FAIL  plugins ${plugin} not in providers.json`);
+    if (!expectedKeys.includes(pluginKey(plugin))) {
+      console.error(`FAIL  plugins ${pluginLabel(plugin)} not in providers.json`);
       failures++;
     }
   }
@@ -364,14 +366,15 @@ export function installProviders(root: string): void {
     console.log(`linked  provider ${providerId}`);
   }
 
-  const expectedPluginsV2 = manifest.plugins ?? [];
-  const configuredPluginsV2 = Array.isArray(config.plugins) ? config.plugins : [];
+  const expectedPluginsV2: unknown[] = manifest.plugins ?? [];
+  const configuredPluginsV2: unknown[] = Array.isArray(config.plugins) ? config.plugins : [];
   if (JSON.stringify(configuredPluginsV2) !== JSON.stringify(expectedPluginsV2)) {
-    const removed = configuredPluginsV2.filter((plugin) => !expectedPluginsV2.includes(plugin));
+    const expectedKeys = expectedPluginsV2.map(pluginKey);
+    const removed = configuredPluginsV2.filter((plugin) => !expectedKeys.includes(pluginKey(plugin)));
     config.plugins = expectedPluginsV2;
     changed = true;
-    if (removed.length > 0) console.log(`removed plugins ${removed.join(", ")}`);
-    if (expectedPluginsV2.length > 0) console.log(`linked  plugins ${expectedPluginsV2.join(", ")}`);
+    if (removed.length > 0) console.log(`removed plugins ${removed.map(pluginLabel).join(", ")}`);
+    if (expectedPluginsV2.length > 0) console.log(`linked  plugins ${expectedPluginsV2.map(pluginLabel).join(", ")}`);
   }
 
   if (manifest.permission && JSON.stringify(config.permission) !== JSON.stringify(manifest.permission)) {
@@ -390,6 +393,23 @@ export function installProviders(root: string): void {
     writeOpenCodeConfig(config);
     console.log(`wrote: ${getOpenCodeConfigPath()}`);
   }
+}
+
+function isPluginEntry(value: unknown): boolean {
+  if (typeof value === "string") return value.length > 0;
+  return isObject(value) && typeof value.package === "string" && value.package.length > 0 &&
+    (value.options === undefined || isObject(value.options));
+}
+
+// Plugins compare by their full JSON, so changed options count as drift.
+function pluginKey(plugin: unknown): string {
+  return JSON.stringify(plugin);
+}
+
+function pluginLabel(plugin: unknown): string {
+  if (typeof plugin === "string") return plugin;
+  if (isObject(plugin) && typeof plugin.package === "string") return plugin.package;
+  return JSON.stringify(plugin);
 }
 
 function isObject(value: unknown): value is Record<string, unknown> {

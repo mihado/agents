@@ -138,6 +138,8 @@ Reject operates on individual skills: if you approve three out of four staged sk
 
 Environment variable names may be documented in `config/providers/mcp.json`; values stay in the machine environment and are never stored here.
 
+One OAuth sign-in reaches one account, and for Linear one workspace. To reach a second workspace or account on the same server, add a second entry with the same URL under its own name (`linear` for BevLex, `linear-habfab` for HABFAB) and sign in to each separately. Clients store sign-ins per server name. Sign in from a private browser window when the second entry uses a different account, or the consent page reuses the first one.
+
 On headless Linux (no `DISPLAY` or `WAYLAND_DISPLAY`), remote `mcp add` is skipped automatically: browser OAuth can never complete there, so `apm` prints the manual auth steps (`codex mcp login <name>`, Claude Code `/mcp`) instead of hanging. Set `APM_SKIP_MCP=1` to skip MCP setup entirely. Any `mcp add` still running after 120s is killed instead of hanging forever.
 
 ### Chrome DevTools: headed vs headless
