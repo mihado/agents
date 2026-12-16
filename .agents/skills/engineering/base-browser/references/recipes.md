@@ -1,0 +1,125 @@
+# base-browser recipes
+
+Exact commands, run with agent-browser 0.45.1 against a base-browser Chrome (the second-dev-server steps depend on the repo). `S` is your session; set it once per shell:
+
+```bash
+S="agent-browser --session main"     # or sub-<task>; review only for handoff
+```
+
+For JavaScript longer than one expression, pipe it to `eval --stdin` with a quoted heredoc (`<<'EOF'`) so the shell leaves it alone.
+
+## UI change check
+
+```bash
+$S open http://localhost:<port>/<page>
+$S snapshot -i                         # baseline for diff snapshot
+$S screenshot before.png
+# ... make the change, let HMR reload ...
+$S diff snapshot                       # report this summary: what was added, removed, renamed
+$S screenshot after.png
+$S set media dark;  $S screenshot after-dark.png;   $S set media light
+$S set viewport 390 844; $S screenshot after-mobile.png; $S set viewport 1280 800
+```
+
+`diff snapshot` compares against the previous snapshot on the tab. `diff screenshot --baseline before.png` confirms a visual change, but a layout shift inflates its percentage; it answers "did anything move", not "what changed".
+
+## Compare computed styles and box model
+
+Run the same script in two sessions (two apps, or before/after) and compare the output:
+
+```bash
+cat <<'EOF' | $S eval --stdin
+const el = document.querySelector('<selector>');
+const cs = getComputedStyle(el), r = el.getBoundingClientRect();
+JSON.stringify({ font: cs.font, color: cs.color, bg: cs.backgroundColor, padding: cs.padding,
+  radius: cs.borderRadius, gap: cs.gap, x: r.x, y: r.y, w: r.width, h: r.height });
+EOF
+```
+
+`$S get box <selector>` gives the box alone; `$S get styles <selector>` dumps every computed property, too much to compare by eye.
+
+## Motion check
+
+Trigger, sample and return in one async script, so the frames cover the whole transition:
+
+```bash
+cat <<'EOF' | $S eval --stdin
+(async () => {
+  const el = document.querySelector('<animated selector>'), out = [], t0 = performance.now();
+  document.querySelector('<trigger selector>').click();
+  await new Promise((done) => (function tick(t) {
+    const r = el.getBoundingClientRect();
+    out.push([Math.round(t - t0), Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)]);
+    t - t0 < 600 ? requestAnimationFrame(tick) : done();
+  })(t0));
+  const running = document.getAnimations().map((a) => ({ prop: a.transitionProperty ?? a.animationName,
+    duration: a.effect.getTiming().duration, easing: a.effect.getTiming().easing, state: a.playState }));
+  return JSON.stringify({ running, frames: out });
+})()
+EOF
+```
+
+`frames` is `[ms, x, y, w, h]` per animation frame: check the curve settles where expected without jumps. Read `running` while the animation is in flight (the script reads it at the end; move it up for short ones). For a full timeline, wrap the interaction in `$S trace start` / `$S trace stop trace.json` (browser-wide; see the caveat in SKILL.md).
+
+## First-paint proof
+
+Show what renders before a script runs by stubbing it, then restore:
+
+```bash
+$S network route '**/<script>.js' --body '/* stubbed */'
+$S open http://localhost:<port>/<page>
+$S screenshot first-paint.png
+$S network unroute
+```
+
+`network route '*' --abort --resource-type script` blocks every script instead. Routes apply to your session's tab only.
+
+## Debugging after an interaction
+
+```bash
+$S console --clear; $S errors --clear
+$S click @e3                              # fresh snapshot -i first
+$S console                                # logs since the clear
+$S errors                                 # uncaught errors with stack
+$S network requests --filter api          # requests seen by this session
+$S network request <requestId>            # one request with bodies
+$S network har start; ...; $S network har stop run.har
+$S vitals                                 # LCP/CLS/TTFB/FCP/INP
+$S a11y                                   # axe-core violations
+```
+
+React re-renders (the session must open with the hook installed):
+
+```bash
+$S open --enable react-devtools http://localhost:<port>/<page>
+$S react renders start; ...interact...; $S react renders stop
+$S react tree | head -40; $S react inspect <fiberId>
+```
+
+## Review handoff
+
+```bash
+R="agent-browser --session review"
+$R open http://localhost:<port>/<page>     # then navigate to the exact state
+$R tab keep live                           # if it must keep running hidden (HMR, polling, animation)
+base-browser url                           # dashboard link and tabs page link
+```
+
+Report both links, the page and state, and what changed (the `diff snapshot` summary). Then leave `review` alone until the human says to resume: no navigation, reload or input there. The tabs page lists `review` first and flags it if it leaves the parked page.
+
+## Before/after with a second dev server
+
+Compare the current branch with the base branch side by side:
+
+```bash
+git worktree add ../<repo>-before <base-branch>
+# start its dev server on a free port, per the repo's own dev command
+B="agent-browser --session sub-before"; A="agent-browser --session sub-after"
+$B open http://localhost:<before-port>/<page>
+$A open http://localhost:<port>/<page>
+# run the same snapshot / style / motion recipe in both and compare
+$B tab close; $B close; $A tab close; $A close
+# stop the second dev server; git worktree remove ../<repo>-before
+```
+
+Same host, so the login carries over; origin checks may refuse writes from the second port, so compare by reading.
