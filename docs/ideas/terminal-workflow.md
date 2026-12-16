@@ -9,6 +9,17 @@ Status: loose thinking, not a decision. Collected while building a UI rebuild wi
 - A shared headless Chrome (base-browser) shows apps to the human through its dashboard.
 - Dev servers and preview servers are started with `setsid … &` and logged to temp files.
 
+## How the human works
+
+- One Rex tab, two panes, each pane attached to a Herdr session running on the VM: `side` on the left (system monitor, a shell) and `main` on the right (the conductor's tab, a spare tab, and other long-lived agents such as a base-browser maintainer). That is the main view.
+- Further Rex tabs and panes hold things touched rarely (package upgrades, git housekeeping).
+- Herdr runs on the VM inside Rex, which keeps the connection steady; a remote Herdr session started from the workstation was jankier.
+
+Conventions that fit this:
+- **Peek in a new Herdr tab, not a split.** Splitting the conductor's pane shrinks the main view. A tab in `main` labelled `peek: <name>`, running `opencode -s <id>` in the session's directory, leaves the layout alone; close it when done.
+- **Talk to a visible agent through Herdr.** When an agent already runs in a Herdr tab, use `herdr agent prompt <target> --wait`, so the message lands in the session the human can see. `opencode run --session` starts a second, headless process on the same session, which the open TUI may not show and which can interleave with the human's typing. `herdr agent list` also maps each tab to its OpenCode session id and directory, so nothing has to be guessed from titles.
+- **Servers in `side`.** A `servers` tab in the left session, one pane per long-running server, labelled.
+
 ## What hurts
 
 - The crew is invisible. To see what a subagent is doing, the human opens it in the harness UI or asks the conductor.
