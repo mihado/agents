@@ -13,8 +13,8 @@ Start with `base-browser status`. It exits 0 when Chrome, the dashboard and the 
 
 - Pass `--session <name>` on **every** command, `tab list` included: a command without it starts the default session, which opens a tab of its own. Names: `main` for your own work, `review` for a page handed to the human, `sub-<task>` per subagent. A name keeps its tab across runs.
 - Lifecycle: `open <url>` to start, `close` to finish (keeps the tab for the name's next run). When a session is done for good (finished subagent, one-off comparison), `tab close` first, then `close`.
-- `tab_gone` means the bound tab disappeared (Chrome restarted, the human tidied): `agent-browser --session <name> tab new <url>`, then carry on.
-- Touch only your own session's tab. `base-browser tabs` shows every tab's owning session, orphans, and tabs moved outside their session; clearing orphans is the human's call (`base-browser tidy`). `close --all` and `tab <ref>` onto another session's tab end other agents' work.
+- `tab_gone` means the bound tab disappeared (Chrome restarted, the human tidied). Stop at the first one: run nothing else in that session until `agent-browser --session <name> tab new <url>` has rebound it, then carry on. Chain commands with `&&`, never `;`: buffer commands such as `console --clear` and `errors --clear` succeed with no tab, so a `;` chain hides the failure and runs on. Agents have also seen "New tab … opened in the background" in a tab-gone session, leaving `about:blank` orphans; under investigation in base-browser.
+- Touch only your own session's tab. `base-browser tabs` shows every tab's owning session, orphans, and tabs moved outside their session; clearing orphans is the human's call (`base-browser tidy`). When you report, name the orphans and tab-gone sessions your own sessions left there, so the human knows what `tidy` will remove. `close --all` and `tab <ref>` onto another session's tab end other agents' work.
 - `review` is the human's while handed off: see the handoff recipe.
 
 ## Origins and sign-in
@@ -37,6 +37,6 @@ Refs (`@e4`) are valid only for the render they came from. Take a fresh `snapsho
 
 ## Reference
 
-- Recipes, exact commands for UI change checks, style and box-model comparison, motion, first paint, debugging, review handoff, before/after with a second dev server: [references/recipes.md](references/recipes.md).
+- Recipes, exact commands for UI change checks, style and box-model comparison, focus and hover states, motion, first paint, debugging, review handoff, before/after with a second dev server: [references/recipes.md](references/recipes.md).
 - DevTools panel → agent-browser command: [references/devtools-equivalents.md](references/devtools-equivalents.md).
 - Full command list for the installed version: `agent-browser skills get core --ref commands`.

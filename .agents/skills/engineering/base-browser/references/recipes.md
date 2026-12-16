@@ -6,7 +6,9 @@ Exact commands, run with agent-browser 0.45.1 against a base-browser Chrome (the
 S="agent-browser --session main"     # or sub-<task>; review only for handoff
 ```
 
-For JavaScript longer than one expression, pipe it to `eval --stdin` with a quoted heredoc (`<<'EOF'`) so the shell leaves it alone.
+For JavaScript longer than one expression, pipe it to `eval --stdin` with a quoted heredoc (`<<'EOF'`) so the shell leaves it alone. Wrap it in a function (`(() => { …; return … })()`): top-level `const` stays declared on the page, so a second run of the same script fails with `Identifier '…' has already been declared`.
+
+Chain commands with `&&`, never `;`, and stop at the first `tab_gone` (see SKILL.md).
 
 ## UI change check
 
@@ -17,8 +19,8 @@ $S screenshot before.png
 # ... make the change, let HMR reload ...
 $S diff snapshot                       # report this summary: what was added, removed, renamed
 $S screenshot after.png
-$S set media dark;  $S screenshot after-dark.png;   $S set media light
-$S set viewport 390 844; $S screenshot after-mobile.png; $S set viewport 1280 800
+$S set media dark && $S screenshot after-dark.png && $S set media light
+$S set viewport 390 844 && $S screenshot after-mobile.png && $S set viewport 1280 800
 ```
 
 `diff snapshot` compares against the previous snapshot on the tab. `diff screenshot --baseline before.png` confirms a visual change, but a layout shift inflates its percentage; it answers "did anything move", not "what changed".
@@ -29,14 +31,33 @@ Run the same script in two sessions (two apps, or before/after) and compare the 
 
 ```bash
 cat <<'EOF' | $S eval --stdin
-const el = document.querySelector('<selector>');
-const cs = getComputedStyle(el), r = el.getBoundingClientRect();
-JSON.stringify({ font: cs.font, color: cs.color, bg: cs.backgroundColor, padding: cs.padding,
-  radius: cs.borderRadius, gap: cs.gap, x: r.x, y: r.y, w: r.width, h: r.height });
+(() => {
+  const el = document.querySelector('<selector>');
+  const cs = getComputedStyle(el), r = el.getBoundingClientRect();
+  return JSON.stringify({ font: cs.font, color: cs.color, bg: cs.backgroundColor, padding: cs.padding,
+    radius: cs.borderRadius, gap: cs.gap, x: r.x, y: r.y, w: r.width, h: r.height });
+})()
 EOF
 ```
 
 `$S get box <selector>` gives the box alone; `$S get styles <selector>` dumps every computed property, too much to compare by eye.
+
+## Focus and hover states
+
+Check a focus ring with real keyboard focus. Whether a script's `el.focus()` (even with `focusVisible: true`) or `$S focus` makes `:focus-visible` match depends on Chrome's focus heuristics and on the page's focus library: it matched on a plain page and showed the resting styles on a real app. Click something non-interactive just before the control, press Tab, wait out the transition, then read the focused element:
+
+```bash
+$S click '<non-interactive element just before the control>' && $S press Tab && $S wait 250
+cat <<'EOF' | $S eval --stdin
+(() => {
+  const el = document.activeElement, cs = getComputedStyle(el);
+  return JSON.stringify({ tag: el.tagName, id: el.id, label: el.getAttribute('aria-label') ?? el.textContent.trim().slice(0, 40),
+    focusVisible: el.matches(':focus-visible'), outline: cs.outline, boxShadow: cs.boxShadow, border: cs.border, bg: cs.backgroundColor });
+})()
+EOF
+```
+
+Trust the styles only when `focusVisible` is `true` and the element is the one you meant; if Tab landed elsewhere, press it again. Read after the transition (about 200 ms, or the element's `transition-duration`): read straight after Tab, a 3px ring came back as 2.2px at 73% opacity. For hover, `$S hover <selector> && $S wait 250`, then read that element the same way, checking `el.matches(':hover')`.
 
 ## Motion check
 
@@ -77,13 +98,14 @@ $S network unroute
 ## Debugging after an interaction
 
 ```bash
-$S console --clear; $S errors --clear
+$S console --clear && $S errors --clear
 $S click @e3                              # fresh snapshot -i first
 $S console                                # logs since the clear
 $S errors                                 # uncaught errors with stack
 $S network requests --filter api          # requests seen by this session
 $S network request <requestId>            # one request with bodies
-$S network har start; ...; $S network har stop run.har
+$S network har start                     # then interact
+$S network har stop run.har
 $S vitals                                 # LCP/CLS/TTFB/FCP/INP
 $S a11y                                   # axe-core violations
 ```
@@ -92,8 +114,10 @@ React re-renders (the session must open with the hook installed):
 
 ```bash
 $S open --enable react-devtools http://localhost:<port>/<page>
-$S react renders start; ...interact...; $S react renders stop
-$S react tree | head -40; $S react inspect <fiberId>
+$S react renders start                   # then interact
+$S react renders stop
+$S react tree | head -40
+$S react inspect <fiberId>
 ```
 
 ## Review handoff
@@ -118,7 +142,8 @@ B="agent-browser --session sub-before"; A="agent-browser --session sub-after"
 $B open http://localhost:<before-port>/<page>
 $A open http://localhost:<port>/<page>
 # run the same snapshot / style / motion recipe in both and compare
-$B tab close; $B close; $A tab close; $A close
+$B tab close && $B close
+$A tab close && $A close
 # stop the second dev server; git worktree remove ../<repo>-before
 ```
 
