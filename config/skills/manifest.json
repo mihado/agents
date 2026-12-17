@@ -174,11 +174,6 @@
       "srcPath": "skills/api-and-interface-design",
       "path": "skills/engineering/api-and-interface-design"
     },
-    "browser-testing-with-devtools": {
-      "source": "addyosmani/agent-skills",
-      "srcPath": "skills/browser-testing-with-devtools",
-      "path": "skills/engineering/browser-testing-with-devtools"
-    },
     "ci-cd-and-automation": {
       "source": "addyosmani/agent-skills",
       "srcPath": "skills/ci-cd-and-automation",

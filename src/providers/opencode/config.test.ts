@@ -288,7 +288,6 @@ describe("integration: apm providers", () => {
       "thermos",
       "thermo-nuclear-review",
       "thermo-nuclear-code-quality-review",
-      "browser-testing-with-devtools",
       "improve",
       "quality",
       "simplify",
