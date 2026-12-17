@@ -59,6 +59,54 @@ EOF
 
 Trust the styles only when `focusVisible` is `true` and the element is the one you meant; if Tab landed elsewhere, press it again. Read after the transition (about 200 ms, or the element's `transition-duration`): read straight after Tab, a 3px ring came back as 2.2px at 73% opacity. For hover, `$S hover <selector> && $S wait 250`, then read that element the same way, checking `el.matches(':hover')`.
 
+## Interaction state check
+
+Check an interactive control (row action, menu trigger, popover) as a sequence of states, reading its computed state after every step; a screenshot of one state misses what goes wrong between them. Set the tab live first, so frame-driven UI opens between commands (see SKILL.md), and check whether hover can be tested at all:
+
+```bash
+$S tab keep live
+$S eval 'matchMedia("(hover: hover)").matches'   # false on the shared headless Chrome: hover steps test the touch layout
+state() {  # $1 names the step
+  echo "== $1"
+  cat <<'EOF' | $S eval --stdin
+(() => {
+  const el = document.querySelector('<target>');
+  let opacity = 1;
+  for (let n = el; n; n = n.parentElement) opacity *= Number(getComputedStyle(n).opacity);
+  const cs = getComputedStyle(el), r = el.getBoundingClientRect();
+  return JSON.stringify({
+    shown: opacity > 0 && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0, opacity,
+    focused: document.activeElement === el, focusVisible: el.matches(':focus-visible'),
+    outline: cs.outlineStyle, boxShadow: cs.boxShadow,
+    popup: !!document.querySelector('<popup selector>'),
+    nestedIn: el.parentElement?.closest('a[href],button')?.tagName ?? null,
+  });
+})()
+EOF
+}
+$S mouse move 0 0 && $S wait 250 && state rest
+$S hover '<container>' && $S wait 250 && state hover
+$S click '<target>' && $S wait 250 && state open
+$S mouse move <x> <y> && $S mouse down left && $S mouse up left && $S wait 250 && state 'outside click'   # an empty spot; get box helps
+$S mouse move 0 0 && $S wait 250 && state 'moved away'
+$S focus '<focusable element before the target>' && $S press Tab && $S wait 250 && state 'keyboard focus'
+$S press Enter && $S wait 250 && state enter
+$S press Escape && $S wait 250 && state escape
+$S tab keep throttled
+```
+
+What the steps catch:
+
+| Step | Expect | Common bug |
+| --- | --- | --- |
+| outside click, moved away | `popup: false`, `shown` as at rest | The action stays shown after a pointer close (focus left on the trigger keeps it revealed) |
+| keyboard focus | `focused: true`, `focusVisible: true`, the app's ring in `outline`/`boxShadow` | `outline: "auto"`: the user-agent ring instead of the app's |
+| enter | `popup: true` | Opens only by pointer |
+| escape | `popup: false`, `focused: true` | Escape closes but leaves focus on `<body>` |
+| any | `nestedIn: null` | A button or link nested inside another link or button |
+
+When `(hover: hover)` is false, the rest and hover steps describe the touch layout (hover-revealed actions always shown). Report hover reveal as untested; it needs a browser with a mouse.
+
 ## Motion check
 
 Trigger, sample and return in one async script, so the frames cover the whole transition:

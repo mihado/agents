@@ -31,12 +31,14 @@ Refs (`@e4`) are valid only for the render they came from. Take a fresh `snapsho
 
 - `trace` and `profiler` use Chrome's browser-wide tracing: one at a time across all agents. On `Tracing has already been started`, wait and retry; always run the matching `stop`.
 - `network route`, `set media` and `set viewport` apply to your session only. Undo them when done (`network unroute`, `set media light`, `set viewport 1280 800`).
+- Your tab is usually not the one in front, and Chrome gives a background tab almost no animation frames between commands, so UI that opens on the next frame (menus and popovers opened by pointer) may never open. Before interaction checks run `tab keep live`, and `tab keep throttled` after: a live tab costs as much CPU as a front tab. Never bring your tab to the front instead: the front tab is shared, so that pushes another session's tab, or the human's `review`, into the background.
+- This Chrome has no pointer device: `(hover: hover)`, `(pointer: fine)` and `(pointer: coarse)` all fail, so apps show their touch layout (hover-revealed actions always visible). DevTools media emulation accepts hover and pointer features and changes nothing. `hover` still triggers CSS `:hover`. Check `matchMedia('(hover: hover)').matches`; when false, test the touch behaviour and report hover reveal as untested, never as passed.
 - `diff url` navigates your current tab: run it in a session of its own, never in `review`.
 - `react …` commands need the session opened with `open --enable react-devtools <url>`.
 - Test runners (Playwright Test, Vitest browser mode) launch their own browser; point them anywhere but the shared Chrome's CDP port.
 
 ## Reference
 
-- Recipes, exact commands for UI change checks, style and box-model comparison, focus and hover states, motion, first paint, debugging, review handoff, before/after with a second dev server: [references/recipes.md](references/recipes.md).
+- Recipes, exact commands for UI change checks, style and box-model comparison, focus and hover states, interaction state checks, motion, first paint, debugging, review handoff, before/after with a second dev server: [references/recipes.md](references/recipes.md).
 - DevTools panel → agent-browser command: [references/devtools-equivalents.md](references/devtools-equivalents.md).
 - Full command list for the installed version: `agent-browser skills get core --ref commands`.
