@@ -61,9 +61,10 @@ Trust the styles only when `focusVisible` is `true` and the element is the one y
 
 ## Interaction state check
 
-Check an interactive control (row action, menu trigger, popover) as a sequence of states, reading its computed state after every step; a screenshot of one state misses what goes wrong between them. Wait for each state with a condition, never a fixed delay: in a background tab, UI that opens on an animation frame can land up to a second late (see SKILL.md). A wait that times out is the finding: read `state` once to report what you saw, then stop. First check whether hover can be tested at all:
+Check an interactive control (row action, menu trigger, popover) as a sequence of states, reading its computed state after every step; a screenshot of one state misses what goes wrong between them. Keep the tab live for the check, so the page reports itself visible and focused, and wait for each state with a condition, never a fixed delay: in a background tab, UI that opens on an animation frame can still land up to a second late (see SKILL.md). A wait that times out is the finding: read `state` once to report what you saw, then stop. First check whether hover can be tested at all:
 
 ```bash
+$S tab keep live
 $S eval 'matchMedia("(hover: hover)").matches'   # true: a mouse; false: see the touch note below
 state() {  # $1 names the step
   echo "== $1"
@@ -97,6 +98,7 @@ $S mouse move 0 0 && settled && state 'moved away'
 $S focus '<focusable element before the target>' && $S press Tab && settled && state 'keyboard focus'
 $S press Enter && popup && state enter
 $S press Escape && popup '!' && settled && state escape
+$S tab keep throttled
 ```
 
 What the steps catch:
