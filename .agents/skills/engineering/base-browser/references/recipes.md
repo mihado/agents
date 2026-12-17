@@ -61,10 +61,9 @@ Trust the styles only when `focusVisible` is `true` and the element is the one y
 
 ## Interaction state check
 
-Check an interactive control (row action, menu trigger, popover) as a sequence of states, reading its computed state after every step; a screenshot of one state misses what goes wrong between them. Set the tab live first, so frame-driven UI opens between commands (see SKILL.md), and check whether hover can be tested at all:
+Check an interactive control (row action, menu trigger, popover) as a sequence of states, reading its computed state after every step; a screenshot of one state misses what goes wrong between them. Wait for each state with a condition, never a fixed delay: in a background tab, UI that opens on an animation frame can land up to a second late (see SKILL.md). A wait that times out is the finding: read `state` once to report what you saw, then stop. First check whether hover can be tested at all:
 
 ```bash
-$S tab keep live
 $S eval 'matchMedia("(hover: hover)").matches'   # true: a mouse; false: see the touch note below
 state() {  # $1 names the step
   echo "== $1"
@@ -84,15 +83,20 @@ state() {  # $1 names the step
 })()
 EOF
 }
-$S mouse move 0 0 && $S wait 250 && state rest
-$S hover '<container>' && $S wait 250 && state hover
-$S click '<target>' && $S wait 250 && state open
-$S mouse move <x> <y> && $S mouse down left && $S mouse up left && $S wait 250 && state 'outside click'   # an empty spot; get box helps
-$S mouse move 0 0 && $S wait 250 && state 'moved away'
-$S focus '<focusable element before the target>' && $S press Tab && $S wait 250 && state 'keyboard focus'
-$S press Enter && $S wait 250 && state enter
-$S press Escape && $S wait 250 && state escape
-$S tab keep throttled
+# the centre of an element, for mouse move: hover by coordinates works where `hover <selector>` may not (`:has()` rules)
+at() { $S eval "(() => { const r = document.querySelector('$1').getBoundingClientRect(); return Math.round(r.x + r.width / 2) + ' ' + Math.round(r.y + r.height / 2); })()" | tr -d '"'; }
+# the target's transitions have finished
+settled() { $S wait --fn '!document.querySelector("<target>").getAnimations().length' --timeout 3000; }
+popup() { $S wait --fn "${1}document.querySelector('<popup selector>')" --timeout 3000; }   # popup: open; popup '!': closed
+
+$S mouse move 0 0 && settled && state rest
+$S mouse move $(at '<container>') && settled && state hover
+$S click '<target>' && popup && settled && state open
+$S mouse move <x> <y> && $S mouse down left && $S mouse up left && popup '!' && settled && state 'outside click'   # an empty spot
+$S mouse move 0 0 && settled && state 'moved away'
+$S focus '<focusable element before the target>' && $S press Tab && settled && state 'keyboard focus'
+$S press Enter && popup && state enter
+$S press Escape && popup '!' && settled && state escape
 ```
 
 What the steps catch:
@@ -108,7 +112,7 @@ What the steps catch:
 Then run the sequence again on the touch layout, where hover-revealed actions are usually always shown and the hover step changes nothing:
 
 ```bash
-$S set device "iPhone 14" && $S reload && $S wait 500
+$S set device "iPhone 14" && $S reload && $S wait --load load
 # ... the same steps, skipping hover ...
 $S set viewport 1280 800 && $S reload      # back to the mouse
 ```
