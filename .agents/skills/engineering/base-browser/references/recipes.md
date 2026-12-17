@@ -65,7 +65,7 @@ Check an interactive control (row action, menu trigger, popover) as a sequence o
 
 ```bash
 $S tab keep live
-$S eval 'matchMedia("(hover: hover)").matches'   # false on the shared headless Chrome: hover steps test the touch layout
+$S eval 'matchMedia("(hover: hover)").matches'   # true: a mouse; false: see the touch note below
 state() {  # $1 names the step
   echo "== $1"
   cat <<'EOF' | $S eval --stdin
@@ -105,7 +105,15 @@ What the steps catch:
 | escape | `popup: false`, `focused: true` | Escape closes but leaves focus on `<body>` |
 | any | `nestedIn: null` | A button or link nested inside another link or button |
 
-When `(hover: hover)` is false, the rest and hover steps describe the touch layout (hover-revealed actions always shown). Report hover reveal as untested; it needs a browser with a mouse.
+Then run the sequence again on the touch layout, where hover-revealed actions are usually always shown and the hover step changes nothing:
+
+```bash
+$S set device "iPhone 14" && $S reload && $S wait 500
+# ... the same steps, skipping hover ...
+$S set viewport 1280 800 && $S reload      # back to the mouse
+```
+
+If `(hover: hover)` is false before any `set device`, the running Chrome cannot report a mouse: run only the touch pass and report hover reveal as untested.
 
 ## Motion check
 
