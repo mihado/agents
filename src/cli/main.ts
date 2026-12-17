@@ -9,6 +9,9 @@ import { runVendorReview, type ReviewOptions, type ReviewOutcome } from "../skil
 import { runVendorAudit, type AuditOptions, type AuditOutcome } from "../skills/review/audit.js";
 import { verifyLock } from "../skills/inventory/verify.js";
 import { writeArtifact } from "../skills/review/artifact.js";
+import { buildCatalog } from "../skills/usage/catalog.js";
+import { defaultDbPath, readHistory } from "../skills/usage/history.js";
+import { buildUsageReport, renderUsageMarkdown } from "../skills/usage/report.js";
 import { installMcp, checkMcp } from "../providers/mcp.js";
 import { installProviders, checkProviders } from "../providers/opencode/sync.js";
 import { runDoctor } from "../providers/doctor.js";
@@ -124,6 +127,22 @@ export function buildProgram(opts?: { root?: string }): Command {
         process.exit(0);
       }
       process.exit(0);
+    });
+
+  skills
+    .command("usage")
+    .description("audit skill loads in local OpenCode session history (read-only)")
+    .option("--db <path>", "OpenCode database", defaultDbPath())
+    .option("--since <date>", "only count activity on or after this date (YYYY-MM-DD)")
+    .option("--snippets <n>", "include up to n anonymised correction snippets per skill", "0")
+    .option("--json", "emit JSON output")
+    .action((actionOpts: { db: string; since?: string; snippets: string; json?: boolean }) => {
+      const since = actionOpts.since ? Date.parse(actionOpts.since) : undefined;
+      if (since !== undefined && Number.isNaN(since)) throw new Error(`invalid --since date: ${actionOpts.since}`);
+      const snippetsPerSkill = Number.parseInt(actionOpts.snippets, 10);
+      if (!Number.isInteger(snippetsPerSkill) || snippetsPerSkill < 0) throw new Error(`invalid --snippets value: ${actionOpts.snippets}`);
+      const report = buildUsageReport(readHistory(actionOpts.db), buildCatalog(root()), { since, snippetsPerSkill });
+      console.log(actionOpts.json ? JSON.stringify(report, null, 2) : renderUsageMarkdown(report));
     });
 
   // mcp — MCP server configuration for Codex and Claude.
