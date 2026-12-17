@@ -23,7 +23,7 @@ The Plan's suggestions are a starting point. Select only installed skills with a
 - `test-driven-development` — behavior-bearing code where focused automated proof is feasible.
 - `incremental-implementation` — multi-file or high-blast-radius work.
 - A settled UI, safety, migration, performance, or debugging skill when the unit's conditions trigger it.
-- `browser-testing-with-devtools` — only when working tooling exists and the approved evidence strategy requires browser proof.
+- `base-browser` — only when `base-browser status` answers and the approved evidence strategy requires browser proof.
 
 Supporting skills implement or strengthen proof within the approved scope. Return `NEEDS_CONTEXT` for a missing decision and `BLOCKED` for an unavailable dependency or unsafe execution condition.
 

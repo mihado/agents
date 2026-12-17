@@ -75,10 +75,6 @@ fingerprints:
   rule_id: RP1
   file: design/kami/scripts/shared.py
   reason: Accepted 2026-12-05
-- hash: sha256:dd9e5dc15ee3ee1b
-  rule_id: RP1
-  file: engineering/browser-testing-with-devtools/SKILL.md
-  reason: Accepted 2026-12-05
 - hash: sha256:47e84082c9217b34
   rule_id: RP1
   file: engineering/ci-cd-and-automation/SKILL.md
@@ -1090,10 +1086,6 @@ fingerprints:
 - hash: sha256:9f650d8c32a98179
   rule_id: TM1
   file: engineering/dbos-java/references/client-setup.md
-  reason: Accepted 2026-12-05
-- hash: sha256:cee6d9b3624b0174
-  rule_id: YR1
-  file: engineering/browser-testing-with-devtools/SKILL.md
   reason: Accepted 2026-12-05
 - hash: sha256:b977add59c2202c5
   rule_id: YR4

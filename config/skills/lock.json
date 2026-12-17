@@ -8,13 +8,6 @@
       "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
       "sha256": "2f491739b19a34564af4497210f929c79e0d9b363aadc48d5d84a38f9f4f2d3c"
     },
-    "browser-testing-with-devtools": {
-      "source": "addyosmani/agent-skills",
-      "srcPath": "skills/browser-testing-with-devtools",
-      "path": "skills/engineering/browser-testing-with-devtools",
-      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
-      "sha256": "7307efffd21ed6d95702857f67cfc85847e193301c5c46df6888401ff374b7a3"
-    },
     "ci-cd-and-automation": {
       "source": "addyosmani/agent-skills",
       "srcPath": "skills/ci-cd-and-automation",

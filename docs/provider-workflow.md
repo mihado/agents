@@ -201,7 +201,7 @@ Practice skills supply methods within workflow authority. The workflow selects t
 | `wayfinder` | The destination exceeds one session of dependent decisions. |
 | `source-driven-development` | A current library, SDK, service, or upstream fact matters. |
 | `security-and-hardening` | Untrusted input, authentication, storage, tenant boundaries, or third-party integration apply. |
-| `browser-testing-with-devtools` | The required evidence is browser behavior and the tooling exists. |
+| `base-browser` | The required evidence is browser behavior and `base-browser status` answers. |
 
 Other installed practice skills remain available for explicit requests. They are not part of the workflow architecture until the conductor has a stable trigger, authority boundary, consumed output, and transition for them.
 
@@ -216,7 +216,7 @@ The uncertainty methods are integrated. The following is the candidate integrati
 | 3 | `security-and-hardening`, `deprecation-and-migration`, `ci-cd-and-automation` | Security, migration, and delivery-system constraints that may elevate planning or constrain Act. |
 | 4 | `hallmark`, `impeccable`, `frontend-ui-engineering` | Greenfield direction, settled UI design, and implementation mechanics across Think, Plan, and Act. |
 | 5 | `test-driven-development`, `incremental-implementation`, `debugging-and-error-recovery`, `performance-optimization` | Test-first behavior, slice sizing, failure investigation, and measured performance work in Act. |
-| 6 | `browser-testing-with-devtools`, `code-review-and-quality` | Browser/runtime proof in Verify and additional quality review in Review. |
+| 6 | `base-browser`, `code-review-and-quality` | Browser/runtime proof in Verify and additional quality review in Review. |
 | 7 | `shipping-and-launch`, `observability-and-instrumentation`, `git-workflow-and-versioning` | Explicit release, production visibility, and version-control work outside the current kernel. |
 
 For each practice, define the trigger, workflow inputs, consumed output, authority boundary, and completion transition. Exercise it on representative work before integrating the next boundary.

@@ -51,7 +51,7 @@ In both modes, commands come from a declared authority (slice Plan or cumulative
 
 ## Eligible practice skill
 
-`browser-testing-with-devtools` when working browser tooling exists and the Plan requires browser/runtime evidence.
+`base-browser` when `base-browser status` answers and the Plan requires browser/runtime evidence.
 
 ## Output format
 
