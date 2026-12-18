@@ -61,6 +61,10 @@ The default database is `$XDG_DATA_HOME/opencode/opencode.db` (`~/.local/share/o
 - Claude Code and Codex history are not read.
 - Snippets are opt-in, single-line, truncated to 100 characters, and scrubbed of URLs, emails, paths, IP addresses, key-value secrets, bearer tokens, and long identifiers. Scrubbing is pattern-based: read every snippet before sharing it, and never commit reports that contain them.
 
+## Step 2: review skill trial
+
+[review-skill-eval.md](review-skill-eval.md) replays real review rounds with and without the review skills, and with other quality models, scored by a blinded judge. The skills changed at most one fixed-issue catch; the quality model changed it from 0 of 5 to 3 of 5.
+
 ## Next steps
 
 1. Run the audit on the main work VM and add its results to the pull request.
