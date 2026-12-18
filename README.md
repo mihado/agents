@@ -102,6 +102,7 @@ apm skills remove <name>         remove a live skill from live tree and lock
 apm skills audit                 audit entire live skill tree
 apm skills audit --accept        accept current live findings into the review baseline
 apm skills audit --json          emit audit findings as JSON
+apm skills usage                 report skill loads from local OpenCode session history (read-only)
 apm mcp install                  install MCP server entries from config/providers/mcp.json
 apm mcp check                    verify MCP server entries
 apm providers install            install provider configuration
