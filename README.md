@@ -226,6 +226,24 @@ Your CLI tool ──► OpenCode config ──► your proxy/router ──► pr
 - **Custom routing layer** - optional; useful if you want centralized quota handling, fallback, model shaping, or account management outside OpenCode itself
 - **Fusion models** - optional routed models that can combine capabilities behind a single OpenCode-facing model ID
 
+### Claude context window
+
+OpenCode's built-in plugin `opencode.provider.claude-context-caps` lowers the context limit of newer Claude models to 432,000 tokens, so with the default 15% compaction buffer sessions start summarizing at about 367,000. The `-opencode.provider.claude-context-caps` entry in `plugins` turns that plugin off (a `-` prefix disables a built-in plugin), which restores the 1M window and moves the calculated compaction point to about 850,000.
+
+The plugin name comes from OpenCode 2.6.7 and could change in a later release, which would quietly bring the cap back. To check, look for 432000 in:
+
+```bash
+opencode api get /api/model | jq -c '.data[] | select(.providerID=="claude-agent") | [.id, .limit.context]'
+```
+
+The full window has a cost: each step resends the whole conversation, so long sessions use plan quota faster, and answers can get less sharp as the context fills. A middle ground, not applied here, is to compact earlier in `opencode.jsonc`:
+
+```jsonc
+"compaction": { "buffer": "40%" }
+```
+
+That starts summarizing at about 600,000 tokens on a 1M model. It applies to every model, so smaller ones compact earlier too. `./apm providers install` does not sync `compaction`, so for now it has to be set by hand. See [OpenCode's compaction docs](https://opencode.ai/docs/compaction/).
+
 ## License
 
 Apache-2.0 - see [LICENSE](LICENSE).

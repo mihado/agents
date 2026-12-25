@@ -1,5 +1,6 @@
 {
   "plugins": [
+    "-opencode.provider.claude-context-caps",
     {
       "package": "@plannotator/opencode@latest",
       "options": { "workflow": "manual" }

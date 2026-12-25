@@ -181,10 +181,11 @@ describe("integration: apm providers", () => {
     const install = spawnSync("node", [apmCli, "providers", "install"], { encoding: "utf8" });
     expect(install.status).toBe(0);
     expect(install.stdout).toContain("removed plugins stale-plugin");
-    expect(install.stdout).toContain("linked  plugins @plannotator/opencode@latest");
+    expect(install.stdout).toContain("linked  plugins -opencode.provider.claude-context-caps, @plannotator/opencode@latest");
 
     const config = readOpenCodeConfig();
     expect(config.plugins).toEqual([
+      "-opencode.provider.claude-context-caps",
       { package: "@plannotator/opencode@latest", options: { workflow: "manual" } },
     ]);
 
