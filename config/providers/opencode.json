@@ -1,6 +1,5 @@
 {
   "plugins": [
-    "opencode-anthropic-login-via-cli@1.7.0",
     {
       "package": "@plannotator/opencode@latest",
       "options": { "workflow": "manual" }
