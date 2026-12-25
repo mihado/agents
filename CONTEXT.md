@@ -31,6 +31,10 @@ _Avoid_: Vendor, download
 Advisory or audit scanning over skill content — prose scan, Semgrep, SkillSpector, diff parsing, and baselines.
 _Avoid_: Audit (use for full-tree scanning only), review (use for diff-based scanning only)
 
+**Usage**:
+Evidence of which skills agent sessions actually loaded, read from local session history. Read-only and outside the supply chain. See `docs/skill-system-overhaul.md`.
+_Avoid_: Telemetry (nothing is collected or sent)
+
 ### Provider Concepts
 
 **Agent Environment**:
